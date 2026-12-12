@@ -8,12 +8,14 @@ datasource db {
 }
 
 model collections {
-  id       Int        @id @default(autoincrement())
-  name     String     @db.VarChar(100)
-  image_1  String?
-  image_2  String?
-  image_3  String?
-  products products[]
+  id         Int        @id @default(autoincrement())
+  name       String     @db.VarChar(100)
+  image_1    String?
+  image_2    String?
+  image_3    String?
+  is_active  Boolean    @default(true)
+  sort_order Int        @default(0)
+  products   products[]
 }
 
 model discounts {
@@ -47,6 +49,8 @@ model categories {
   id            Int             @id @default(autoincrement())
   name          String          @unique @db.VarChar(100)
   image         String?
+  is_active     Boolean         @default(true)
+  sort_order    Int             @default(0)
   products      products[]
   subcategories subcategories[]
 }
@@ -55,6 +59,9 @@ model subcategories {
   id          Int        @id @default(autoincrement())
   name        String     @db.VarChar(100)
   category_id Int
+  image       String?
+  is_active   Boolean    @default(true)
+  sort_order  Int        @default(0)
   products    products[]
   categories  categories @relation(fields: [category_id], references: [id], onDelete: NoAction)
 
@@ -79,48 +86,51 @@ model genders {
 }
 
 model order_items {
-  id           Int      @id @default(autoincrement())
-  order_id     Int
-  variant_id   Int?
-  product_name String   @db.VarChar(150)
-  size         String   @db.VarChar(20)
-  color        String   @db.VarChar(50)
-  quantity     Int
-  price        Decimal  @db.Decimal(10, 2)
-
-  orders       orders   @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  product_variants product_variants? @relation(fields: [variant_id], references: [id], onDelete: SetNull, onUpdate: NoAction)
+  id               Int               @id @default(autoincrement())
+  order_id         Int
+  variant_id       Int?
+  quantity         Int
+  price            Decimal           @db.Decimal(10, 2)
+  color            String            @db.VarChar(50)
+  product_name     String            @db.VarChar(150)
+  size             String            @db.VarChar(20)
+  orders           orders            @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product_variants product_variants? @relation(fields: [variant_id], references: [id], onUpdate: NoAction)
 }
 
 model orders {
-  id                  Int               @id @default(autoincrement())
-  user_id             Int?
-  status              String            @default("pending") @db.VarChar(30)
-  customer_name       String            @db.VarChar(100)
-  customer_email      String            @db.VarChar(255)
-  customer_phone      String            @db.VarChar(20)
-  shipping_option_id  Int
-  shipping_options    shipping_options  @relation(fields: [shipping_option_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  shipping_method     String            @db.VarChar(100)
-  shipping_country     String?          @db.VarChar(100)
-  shipping_city        String?          @db.VarChar(100)
-  shipping_postal_code String?          @db.VarChar(20)
-  shipping_street      String?          @db.VarChar(150)
-  shipping_building    String?          @db.VarChar(30)
-  shipping_apartment   String?          @db.VarChar(30)
-  shipping_price      Decimal           @db.Decimal(10, 2)
-  pickup_point_id     String?           @db.VarChar(100)
-  pickup_point_name   String?           @db.VarChar(150)
-  store_id            String?           @db.VarChar(100)
-  store_name          String?           @db.VarChar(150)
-  payment_method      String            @db.VarChar(50)
-  subtotal            Decimal           @db.Decimal(10, 2)
-  total               Decimal           @db.Decimal(10, 2)
-  created_at          DateTime?         @default(now()) @db.Timestamp(6)
-
-  order_items         order_items[]
-  payments            payments[]
-  users               users?        @relation(fields: [user_id], references: [id], onDelete: NoAction)
+  id                   Int                       @id @default(autoincrement())
+  user_id              Int?
+  status               String                    @default("pending") @db.VarChar(30)
+  total                Decimal                   @db.Decimal(10, 2)
+  created_at           DateTime?                 @default(now()) @db.Timestamp(6)
+  customer_email       String                    @db.VarChar(255)
+  customer_name        String                    @db.VarChar(100)
+  customer_phone       String                    @db.VarChar(20)
+  payment_method       String                    @db.VarChar(50)
+  pickup_point_id      String?                   @db.VarChar(100)
+  pickup_point_name    String?                   @db.VarChar(150)
+  shipping_apartment   String?                   @db.VarChar(30)
+  shipping_building    String?                   @db.VarChar(30)
+  shipping_city        String?                   @db.VarChar(100)
+  shipping_country     String?                   @db.VarChar(100)
+  shipping_method      String                    @db.VarChar(100)
+  shipping_option_id   Int
+  shipping_postal_code String?                   @db.VarChar(20)
+  shipping_price       Decimal                   @db.Decimal(10, 2)
+  shipping_street      String?                   @db.VarChar(150)
+  store_id             String?                   @db.VarChar(100)
+  store_name           String?                   @db.VarChar(150)
+  subtotal             Decimal                   @db.Decimal(10, 2)
+  tracking_carrier     String?                   @db.VarChar(100)
+  tracking_number      String?                   @db.VarChar(150)
+  customer_messages    order_customer_messages[]
+  order_items          order_items[]
+  return_requests      order_return_requests[]
+  status_history       order_status_history[]
+  shipping_options     shipping_options          @relation(fields: [shipping_option_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users                users?                    @relation(fields: [user_id], references: [id], onDelete: NoAction)
+  payments             payments[]
 }
 
 model payments {
@@ -130,7 +140,6 @@ model payments {
   status         String   @default("pending") @db.VarChar(30)
   transaction_id String?  @db.VarChar(255)
   created_at     DateTime @default(now()) @db.Timestamp(6)
-
   orders         orders   @relation(fields: [order_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
@@ -139,6 +148,7 @@ model product_images {
   product_id Int
   color      String?  @db.VarChar(50)
   image_url  String
+  sort_order Int      @default(0)
   products   products @relation(fields: [product_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
@@ -169,6 +179,7 @@ model products {
   subcategory_id   Int?
   collection_id    Int?
   discount_id      Int?
+  status           ProductStatus      @default(draft)
   favorites        favorites[]
   product_images   product_images[]
   product_variants product_variants[]
@@ -195,13 +206,13 @@ model return_policy {
 }
 
 model shipping_options {
-  id            Int     @id @default(autoincrement())
-  name          String  @db.VarChar(100)
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(100)
   description   String
-  price         Decimal @db.Decimal(10, 2)
-  delivery_time String  @db.VarChar(100)
-
-  orders orders[]
+  price         Decimal  @db.Decimal(10, 2)
+  delivery_time String   @db.VarChar(100)
+  is_active     Boolean  @default(true)
+  orders        orders[]
 }
 
 model payment_methods {
@@ -213,39 +224,43 @@ model payment_methods {
 }
 
 model users {
-  id                    Int         @id @default(autoincrement())
-  name                  String      @db.VarChar(100)
-  email                 String      @unique @db.VarChar(255)
-  password              String?     @db.VarChar(255)
-  phone                 String?     @unique @db.VarChar(20)
-  role                  String?     @default("user") @db.VarChar(20)
-  newsletter_consent    Boolean     @default(false)
-  terms_accepted        Boolean     @default(false)
-  terms_accepted_at     DateTime?   @db.Timestamp(6)
-  created_at            DateTime?   @default(now()) @db.Timestamp(6)
-
-  addresses             addresses[]
-  cart                  cart?
-  favorites             favorites[]
-  orders                orders[]
-  password_reset_tokens password_reset_tokens[]
+  id                                                            Int                      @id @default(autoincrement())
+  name                                                          String                   @db.VarChar(100)
+  email                                                         String                   @unique @db.VarChar(255)
+  password                                                      String?                  @db.VarChar(255)
+  role                                                          String?                  @default("user") @db.VarChar(20)
+  created_at                                                    DateTime?                @default(now()) @db.Timestamp(6)
+  newsletter_consent                                            Boolean                  @default(false)
+  phone                                                         String?                  @unique @db.VarChar(20)
+  terms_accepted                                                Boolean                  @default(false)
+  terms_accepted_at                                             DateTime?                @db.Timestamp(6)
+  is_blocked                                                    Boolean                  @default(false)
+  blocked_at                                                    DateTime?                @db.Timestamp(6)
+  blocked_reason                                                String?                  @db.VarChar(500)
+  addresses                                                     addresses[]
+  cart                                                          cart?
+  customer_access_events_customer_access_events_admin_idTousers customer_access_events[] @relation("customer_access_events_admin_idTousers")
+  customer_access_events_customer_access_events_user_idTousers  customer_access_events[] @relation("customer_access_events_user_idTousers")
+  favorites                                                     favorites[]
+  orders                                                        orders[]
+  password_reset_tokens                                         password_reset_tokens[]
+  admin_staff                                                   admin_staff?
 }
 
 model addresses {
-  id             Int      @id @default(autoincrement())
-  user_id        Int
-  name           String   @db.VarChar(100)
-  phone          String   @db.VarChar(20)
-  country        String   @db.VarChar(100)
-  city           String   @db.VarChar(100)
-  postal_code    String   @db.VarChar(20)
-  street         String   @db.VarChar(150)
-  building       String   @db.VarChar(30)
-  apartment      String?  @db.VarChar(30)
-  is_default     Boolean  @default(false)
-  created_at     DateTime @default(now()) @db.Timestamp(6)
-
-  users          users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  name        String   @db.VarChar(100)
+  phone       String   @db.VarChar(20)
+  country     String   @db.VarChar(100)
+  city        String   @db.VarChar(100)
+  postal_code String   @db.VarChar(20)
+  street      String   @db.VarChar(150)
+  building    String   @db.VarChar(30)
+  apartment   String?  @db.VarChar(30)
+  is_default  Boolean  @default(false)
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  users       users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
 }
@@ -256,8 +271,129 @@ model password_reset_tokens {
   token      String   @unique @db.VarChar(255)
   expires_at DateTime @db.Timestamp(6)
   created_at DateTime @default(now()) @db.Timestamp(6)
-
-  user users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user       users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id])
+}
+
+model order_status_history {
+  id          Int      @id @default(autoincrement())
+  order_id    Int
+  from_status String?  @db.VarChar(30)
+  to_status   String   @db.VarChar(30)
+  note        String?
+  admin_id    Int?
+  created_at  DateTime @default(now()) @db.Timestamp(6)
+  orders      orders   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id, created_at])
+}
+
+model order_return_requests {
+  id         Int      @id @default(autoincrement())
+  order_id   Int
+  reason     String
+  status     String   @default("requested") @db.VarChar(30)
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  orders     orders   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id, created_at])
+}
+
+model order_customer_messages {
+  id         Int      @id @default(autoincrement())
+  order_id   Int
+  admin_id   Int?
+  subject    String   @db.VarChar(200)
+  message    String
+  created_at DateTime @default(now()) @db.Timestamp(6)
+  orders     orders   @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id, created_at])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model customer_access_events {
+  id                                           Int      @id @default(autoincrement())
+  user_id                                      Int
+  admin_id                                     Int?
+  action                                       String   @db.VarChar(16)
+  reason                                       String?  @db.VarChar(500)
+  created_at                                   DateTime @default(now()) @db.Timestamp(6)
+  users_customer_access_events_admin_idTousers users?   @relation("customer_access_events_admin_idTousers", fields: [admin_id], references: [id], onUpdate: NoAction)
+  users_customer_access_events_user_idTousers  users    @relation("customer_access_events_user_idTousers", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id, created_at])
+}
+
+enum ProductStatus {
+  draft
+  published
+  archived
+}
+
+
+// Apply db/migrations/admin_modules.sql before using these modules.
+// SQL migration also installs the inventory trigger and check constraints.
+model store_settings {
+  id               Int      @id
+  store_name       String   @default("BUBBLE") @db.VarChar(100)
+  support_email    String   @default("") @db.VarChar(255)
+  support_phone    String   @default("") @db.VarChar(30)
+  currency         String   @default("PLN") @db.VarChar(3)
+  timezone         String   @default("Europe/Warsaw") @db.VarChar(50)
+  announcement     String   @default("")
+  maintenance_mode Boolean  @default(false)
+  updated_at       DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model inventory_history {
+  id           Int      @id @default(autoincrement())
+  variant_id   Int
+  product_id   Int
+  size         String   @db.VarChar(20)
+  color        String   @db.VarChar(50)
+  before_stock Int
+  after_stock  Int
+  reason       String
+  admin_id     Int?
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  @@index([variant_id, id(sort: Desc)], map: "inventory_history_variant_idx")
+}
+
+model admin_staff {
+  user_id    Int     @id
+  permission String  @db.VarChar(20)
+  enabled    Boolean @default(true)
+  users      users   @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model admin_audit {
+  id         Int      @id @default(autoincrement())
+  admin_id   Int
+  method     String   @db.VarChar(12)
+  path       String
+  status     Int
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model shop_content {
+  id              Int     @id @default(autoincrement())
+  kind            String  @db.VarChar(20)
+  slug            String  @db.VarChar(100)
+  title           String  @default("") @db.VarChar(200)
+  body            String  @default("")
+  image_url       String  @default("")
+  link_url        String  @default("")
+  enabled         Boolean @default(false)
+  sort_order      Int     @default(0)
+  seo_title       String  @default("") @db.VarChar(200)
+  seo_description String  @default("") @db.VarChar(320)
+  @@unique([kind, slug])
+}
+
+model shop_notification_settings {
+  id                 Int     @id
+  order_confirmation Boolean @default(false)
+  status_notification Boolean @default(false)
 }

@@ -60,6 +60,7 @@ export type ProductsMinAggregateOutputType = {
   subcategory_id: number | null
   collection_id: number | null
   discount_id: number | null
+  status: $Enums.ProductStatus | null
 }
 
 export type ProductsMaxAggregateOutputType = {
@@ -76,6 +77,7 @@ export type ProductsMaxAggregateOutputType = {
   subcategory_id: number | null
   collection_id: number | null
   discount_id: number | null
+  status: $Enums.ProductStatus | null
 }
 
 export type ProductsCountAggregateOutputType = {
@@ -92,6 +94,7 @@ export type ProductsCountAggregateOutputType = {
   subcategory_id: number
   collection_id: number
   discount_id: number
+  status: number
   _all: number
 }
 
@@ -130,6 +133,7 @@ export type ProductsMinAggregateInputType = {
   subcategory_id?: true
   collection_id?: true
   discount_id?: true
+  status?: true
 }
 
 export type ProductsMaxAggregateInputType = {
@@ -146,6 +150,7 @@ export type ProductsMaxAggregateInputType = {
   subcategory_id?: true
   collection_id?: true
   discount_id?: true
+  status?: true
 }
 
 export type ProductsCountAggregateInputType = {
@@ -162,6 +167,7 @@ export type ProductsCountAggregateInputType = {
   subcategory_id?: true
   collection_id?: true
   discount_id?: true
+  status?: true
   _all?: true
 }
 
@@ -265,6 +271,7 @@ export type ProductsGroupByOutputType = {
   subcategory_id: number | null
   collection_id: number | null
   discount_id: number | null
+  status: $Enums.ProductStatus
   _count: ProductsCountAggregateOutputType | null
   _avg: ProductsAvgAggregateOutputType | null
   _sum: ProductsSumAggregateOutputType | null
@@ -304,6 +311,7 @@ export type productsWhereInput = {
   subcategory_id?: Prisma.IntNullableFilter<"products"> | number | null
   collection_id?: Prisma.IntNullableFilter<"products"> | number | null
   discount_id?: Prisma.IntNullableFilter<"products"> | number | null
+  status?: Prisma.EnumProductStatusFilter<"products"> | $Enums.ProductStatus
   favorites?: Prisma.FavoritesListRelationFilter
   product_images?: Prisma.Product_imagesListRelationFilter
   product_variants?: Prisma.Product_variantsListRelationFilter
@@ -328,6 +336,7 @@ export type productsOrderByWithRelationInput = {
   subcategory_id?: Prisma.SortOrderInput | Prisma.SortOrder
   collection_id?: Prisma.SortOrderInput | Prisma.SortOrder
   discount_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   favorites?: Prisma.favoritesOrderByRelationAggregateInput
   product_images?: Prisma.product_imagesOrderByRelationAggregateInput
   product_variants?: Prisma.product_variantsOrderByRelationAggregateInput
@@ -355,6 +364,7 @@ export type productsWhereUniqueInput = Prisma.AtLeast<{
   subcategory_id?: Prisma.IntNullableFilter<"products"> | number | null
   collection_id?: Prisma.IntNullableFilter<"products"> | number | null
   discount_id?: Prisma.IntNullableFilter<"products"> | number | null
+  status?: Prisma.EnumProductStatusFilter<"products"> | $Enums.ProductStatus
   favorites?: Prisma.FavoritesListRelationFilter
   product_images?: Prisma.Product_imagesListRelationFilter
   product_variants?: Prisma.Product_variantsListRelationFilter
@@ -379,6 +389,7 @@ export type productsOrderByWithAggregationInput = {
   subcategory_id?: Prisma.SortOrderInput | Prisma.SortOrder
   collection_id?: Prisma.SortOrderInput | Prisma.SortOrder
   discount_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   _count?: Prisma.productsCountOrderByAggregateInput
   _avg?: Prisma.productsAvgOrderByAggregateInput
   _max?: Prisma.productsMaxOrderByAggregateInput
@@ -403,6 +414,7 @@ export type productsScalarWhereWithAggregatesInput = {
   subcategory_id?: Prisma.IntNullableWithAggregatesFilter<"products"> | number | null
   collection_id?: Prisma.IntNullableWithAggregatesFilter<"products"> | number | null
   discount_id?: Prisma.IntNullableWithAggregatesFilter<"products"> | number | null
+  status?: Prisma.EnumProductStatusWithAggregatesFilter<"products"> | $Enums.ProductStatus
 }
 
 export type productsCreateInput = {
@@ -413,6 +425,7 @@ export type productsCreateInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -437,6 +450,7 @@ export type productsUncheckedCreateInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -450,6 +464,7 @@ export type productsUpdateInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -474,6 +489,7 @@ export type productsUncheckedUpdateInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -493,6 +509,7 @@ export type productsCreateManyInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateManyMutationInput = {
@@ -503,6 +520,7 @@ export type productsUpdateManyMutationInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type productsUncheckedUpdateManyInput = {
@@ -519,6 +537,7 @@ export type productsUncheckedUpdateManyInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type ProductsListRelationFilter = {
@@ -550,6 +569,7 @@ export type productsCountOrderByAggregateInput = {
   subcategory_id?: Prisma.SortOrder
   collection_id?: Prisma.SortOrder
   discount_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
 }
 
 export type productsAvgOrderByAggregateInput = {
@@ -576,6 +596,7 @@ export type productsMaxOrderByAggregateInput = {
   subcategory_id?: Prisma.SortOrder
   collection_id?: Prisma.SortOrder
   discount_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
 }
 
 export type productsMinOrderByAggregateInput = {
@@ -592,6 +613,7 @@ export type productsMinOrderByAggregateInput = {
   subcategory_id?: Prisma.SortOrder
   collection_id?: Prisma.SortOrder
   discount_id?: Prisma.SortOrder
+  status?: Prisma.SortOrder
 }
 
 export type productsSumOrderByAggregateInput = {
@@ -856,6 +878,10 @@ export type productsUpdateOneRequiredWithoutProduct_variantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.productsUpdateToOneWithWhereWithoutProduct_variantsInput, Prisma.productsUpdateWithoutProduct_variantsInput>, Prisma.productsUncheckedUpdateWithoutProduct_variantsInput>
 }
 
+export type EnumProductStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProductStatus
+}
+
 export type productsCreateWithoutCollectionsInput = {
   name: string
   subtitle?: string | null
@@ -864,6 +890,7 @@ export type productsCreateWithoutCollectionsInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -886,6 +913,7 @@ export type productsUncheckedCreateWithoutCollectionsInput = {
   origin?: string | null
   subcategory_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -934,6 +962,7 @@ export type productsScalarWhereInput = {
   subcategory_id?: Prisma.IntNullableFilter<"products"> | number | null
   collection_id?: Prisma.IntNullableFilter<"products"> | number | null
   discount_id?: Prisma.IntNullableFilter<"products"> | number | null
+  status?: Prisma.EnumProductStatusFilter<"products"> | $Enums.ProductStatus
 }
 
 export type productsCreateWithoutDiscountsInput = {
@@ -944,6 +973,7 @@ export type productsCreateWithoutDiscountsInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -966,6 +996,7 @@ export type productsUncheckedCreateWithoutDiscountsInput = {
   origin?: string | null
   subcategory_id?: number | null
   collection_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -1005,6 +1036,7 @@ export type productsCreateWithoutCategoriesInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -1027,6 +1059,7 @@ export type productsUncheckedCreateWithoutCategoriesInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -1066,6 +1099,7 @@ export type productsCreateWithoutSubcategoriesInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -1088,6 +1122,7 @@ export type productsUncheckedCreateWithoutSubcategoriesInput = {
   origin?: string | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -1127,6 +1162,7 @@ export type productsCreateWithoutFavoritesInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
   categories: Prisma.categoriesCreateNestedOneWithoutProductsInput
@@ -1150,6 +1186,7 @@ export type productsUncheckedCreateWithoutFavoritesInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
 }
@@ -1178,6 +1215,7 @@ export type productsUpdateWithoutFavoritesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -1201,6 +1239,7 @@ export type productsUncheckedUpdateWithoutFavoritesInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
 }
@@ -1213,6 +1252,7 @@ export type productsCreateWithoutGendersInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
@@ -1235,6 +1275,7 @@ export type productsUncheckedCreateWithoutGendersInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
@@ -1274,6 +1315,7 @@ export type productsCreateWithoutProduct_imagesInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsCreateNestedManyWithoutProductsInput
   categories: Prisma.categoriesCreateNestedOneWithoutProductsInput
@@ -1297,6 +1339,7 @@ export type productsUncheckedCreateWithoutProduct_imagesInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_variants?: Prisma.product_variantsUncheckedCreateNestedManyWithoutProductsInput
 }
@@ -1325,6 +1368,7 @@ export type productsUpdateWithoutProduct_imagesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -1348,6 +1392,7 @@ export type productsUncheckedUpdateWithoutProduct_imagesInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
 }
@@ -1360,6 +1405,7 @@ export type productsCreateWithoutProduct_variantsInput = {
   material?: string | null
   care?: string | null
   origin?: string | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesCreateNestedManyWithoutProductsInput
   categories: Prisma.categoriesCreateNestedOneWithoutProductsInput
@@ -1383,6 +1429,7 @@ export type productsUncheckedCreateWithoutProduct_variantsInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutProductsInput
   product_images?: Prisma.product_imagesUncheckedCreateNestedManyWithoutProductsInput
 }
@@ -1411,6 +1458,7 @@ export type productsUpdateWithoutProduct_variantsInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutProductsNestedInput
@@ -1434,6 +1482,7 @@ export type productsUncheckedUpdateWithoutProduct_variantsInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
 }
@@ -1451,6 +1500,7 @@ export type productsCreateManyCollectionsInput = {
   origin?: string | null
   subcategory_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateWithoutCollectionsInput = {
@@ -1461,6 +1511,7 @@ export type productsUpdateWithoutCollectionsInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -1483,6 +1534,7 @@ export type productsUncheckedUpdateWithoutCollectionsInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -1501,6 +1553,7 @@ export type productsUncheckedUpdateManyWithoutCollectionsInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type productsCreateManyDiscountsInput = {
@@ -1516,6 +1569,7 @@ export type productsCreateManyDiscountsInput = {
   origin?: string | null
   subcategory_id?: number | null
   collection_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateWithoutDiscountsInput = {
@@ -1526,6 +1580,7 @@ export type productsUpdateWithoutDiscountsInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -1548,6 +1603,7 @@ export type productsUncheckedUpdateWithoutDiscountsInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -1566,6 +1622,7 @@ export type productsUncheckedUpdateManyWithoutDiscountsInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type productsCreateManyCategoriesInput = {
@@ -1581,6 +1638,7 @@ export type productsCreateManyCategoriesInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateWithoutCategoriesInput = {
@@ -1591,6 +1649,7 @@ export type productsUpdateWithoutCategoriesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -1613,6 +1672,7 @@ export type productsUncheckedUpdateWithoutCategoriesInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -1631,6 +1691,7 @@ export type productsUncheckedUpdateManyWithoutCategoriesInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type productsCreateManySubcategoriesInput = {
@@ -1646,6 +1707,7 @@ export type productsCreateManySubcategoriesInput = {
   origin?: string | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateWithoutSubcategoriesInput = {
@@ -1656,6 +1718,7 @@ export type productsUpdateWithoutSubcategoriesInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -1678,6 +1741,7 @@ export type productsUncheckedUpdateWithoutSubcategoriesInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -1696,6 +1760,7 @@ export type productsUncheckedUpdateManyWithoutSubcategoriesInput = {
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 export type productsCreateManyGendersInput = {
@@ -1711,6 +1776,7 @@ export type productsCreateManyGendersInput = {
   subcategory_id?: number | null
   collection_id?: number | null
   discount_id?: number | null
+  status?: $Enums.ProductStatus
 }
 
 export type productsUpdateWithoutGendersInput = {
@@ -1721,6 +1787,7 @@ export type productsUpdateWithoutGendersInput = {
   material?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   care?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   origin?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUpdateManyWithoutProductsNestedInput
@@ -1743,6 +1810,7 @@ export type productsUncheckedUpdateWithoutGendersInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutProductsNestedInput
   product_images?: Prisma.product_imagesUncheckedUpdateManyWithoutProductsNestedInput
   product_variants?: Prisma.product_variantsUncheckedUpdateManyWithoutProductsNestedInput
@@ -1761,6 +1829,7 @@ export type productsUncheckedUpdateManyWithoutGendersInput = {
   subcategory_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   collection_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   discount_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
 }
 
 
@@ -1826,6 +1895,7 @@ export type productsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   subcategory_id?: boolean
   collection_id?: boolean
   discount_id?: boolean
+  status?: boolean
   favorites?: boolean | Prisma.products$favoritesArgs<ExtArgs>
   product_images?: boolean | Prisma.products$product_imagesArgs<ExtArgs>
   product_variants?: boolean | Prisma.products$product_variantsArgs<ExtArgs>
@@ -1851,6 +1921,7 @@ export type productsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   subcategory_id?: boolean
   collection_id?: boolean
   discount_id?: boolean
+  status?: boolean
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   collections?: boolean | Prisma.products$collectionsArgs<ExtArgs>
   discounts?: boolean | Prisma.products$discountsArgs<ExtArgs>
@@ -1872,6 +1943,7 @@ export type productsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   subcategory_id?: boolean
   collection_id?: boolean
   discount_id?: boolean
+  status?: boolean
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   collections?: boolean | Prisma.products$collectionsArgs<ExtArgs>
   discounts?: boolean | Prisma.products$discountsArgs<ExtArgs>
@@ -1893,9 +1965,10 @@ export type productsSelectScalar = {
   subcategory_id?: boolean
   collection_id?: boolean
   discount_id?: boolean
+  status?: boolean
 }
 
-export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "subtitle" | "price" | "category_id" | "gender_id" | "description" | "material" | "care" | "origin" | "subcategory_id" | "collection_id" | "discount_id", ExtArgs["result"]["products"]>
+export type productsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "subtitle" | "price" | "category_id" | "gender_id" | "description" | "material" | "care" | "origin" | "subcategory_id" | "collection_id" | "discount_id" | "status", ExtArgs["result"]["products"]>
 export type productsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   favorites?: boolean | Prisma.products$favoritesArgs<ExtArgs>
   product_images?: boolean | Prisma.products$product_imagesArgs<ExtArgs>
@@ -1948,6 +2021,7 @@ export type $productsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     subcategory_id: number | null
     collection_id: number | null
     discount_id: number | null
+    status: $Enums.ProductStatus
   }, ExtArgs["result"]["products"]>
   composites: {}
 }
@@ -2392,6 +2466,7 @@ export interface productsFieldRefs {
   readonly subcategory_id: Prisma.FieldRef<"products", 'Int'>
   readonly collection_id: Prisma.FieldRef<"products", 'Int'>
   readonly discount_id: Prisma.FieldRef<"products", 'Int'>
+  readonly status: Prisma.FieldRef<"products", 'ProductStatus'>
 }
     
 

@@ -144,3 +144,53 @@ export type addresses = Prisma.addressesModel
  * 
  */
 export type password_reset_tokens = Prisma.password_reset_tokensModel
+/**
+ * Model order_status_history
+ * 
+ */
+export type order_status_history = Prisma.order_status_historyModel
+/**
+ * Model order_return_requests
+ * 
+ */
+export type order_return_requests = Prisma.order_return_requestsModel
+/**
+ * Model order_customer_messages
+ * 
+ */
+export type order_customer_messages = Prisma.order_customer_messagesModel
+/**
+ * Model customer_access_events
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ */
+export type customer_access_events = Prisma.customer_access_eventsModel
+/**
+ * Model store_settings
+ * 
+ */
+export type store_settings = Prisma.store_settingsModel
+/**
+ * Model inventory_history
+ * 
+ */
+export type inventory_history = Prisma.inventory_historyModel
+/**
+ * Model admin_staff
+ * 
+ */
+export type admin_staff = Prisma.admin_staffModel
+/**
+ * Model admin_audit
+ * 
+ */
+export type admin_audit = Prisma.admin_auditModel
+/**
+ * Model shop_content
+ * 
+ */
+export type shop_content = Prisma.shop_contentModel
+/**
+ * Model shop_notification_settings
+ * 
+ */
+export type shop_notification_settings = Prisma.shop_notification_settingsModel

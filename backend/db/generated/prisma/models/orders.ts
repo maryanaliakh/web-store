@@ -29,97 +29,103 @@ export type AggregateOrders = {
 export type OrdersAvgAggregateOutputType = {
   id: number | null
   user_id: number | null
+  total: runtime.Decimal | null
   shipping_option_id: number | null
   shipping_price: runtime.Decimal | null
   subtotal: runtime.Decimal | null
-  total: runtime.Decimal | null
 }
 
 export type OrdersSumAggregateOutputType = {
   id: number | null
   user_id: number | null
+  total: runtime.Decimal | null
   shipping_option_id: number | null
   shipping_price: runtime.Decimal | null
   subtotal: runtime.Decimal | null
-  total: runtime.Decimal | null
 }
 
 export type OrdersMinAggregateOutputType = {
   id: number | null
   user_id: number | null
   status: string | null
-  customer_name: string | null
-  customer_email: string | null
-  customer_phone: string | null
-  shipping_option_id: number | null
-  shipping_method: string | null
-  shipping_country: string | null
-  shipping_city: string | null
-  shipping_postal_code: string | null
-  shipping_street: string | null
-  shipping_building: string | null
-  shipping_apartment: string | null
-  shipping_price: runtime.Decimal | null
-  pickup_point_id: string | null
-  pickup_point_name: string | null
-  store_id: string | null
-  store_name: string | null
-  payment_method: string | null
-  subtotal: runtime.Decimal | null
   total: runtime.Decimal | null
   created_at: Date | null
+  customer_email: string | null
+  customer_name: string | null
+  customer_phone: string | null
+  payment_method: string | null
+  pickup_point_id: string | null
+  pickup_point_name: string | null
+  shipping_apartment: string | null
+  shipping_building: string | null
+  shipping_city: string | null
+  shipping_country: string | null
+  shipping_method: string | null
+  shipping_option_id: number | null
+  shipping_postal_code: string | null
+  shipping_price: runtime.Decimal | null
+  shipping_street: string | null
+  store_id: string | null
+  store_name: string | null
+  subtotal: runtime.Decimal | null
+  tracking_carrier: string | null
+  tracking_number: string | null
 }
 
 export type OrdersMaxAggregateOutputType = {
   id: number | null
   user_id: number | null
   status: string | null
-  customer_name: string | null
-  customer_email: string | null
-  customer_phone: string | null
-  shipping_option_id: number | null
-  shipping_method: string | null
-  shipping_country: string | null
-  shipping_city: string | null
-  shipping_postal_code: string | null
-  shipping_street: string | null
-  shipping_building: string | null
-  shipping_apartment: string | null
-  shipping_price: runtime.Decimal | null
-  pickup_point_id: string | null
-  pickup_point_name: string | null
-  store_id: string | null
-  store_name: string | null
-  payment_method: string | null
-  subtotal: runtime.Decimal | null
   total: runtime.Decimal | null
   created_at: Date | null
+  customer_email: string | null
+  customer_name: string | null
+  customer_phone: string | null
+  payment_method: string | null
+  pickup_point_id: string | null
+  pickup_point_name: string | null
+  shipping_apartment: string | null
+  shipping_building: string | null
+  shipping_city: string | null
+  shipping_country: string | null
+  shipping_method: string | null
+  shipping_option_id: number | null
+  shipping_postal_code: string | null
+  shipping_price: runtime.Decimal | null
+  shipping_street: string | null
+  store_id: string | null
+  store_name: string | null
+  subtotal: runtime.Decimal | null
+  tracking_carrier: string | null
+  tracking_number: string | null
 }
 
 export type OrdersCountAggregateOutputType = {
   id: number
   user_id: number
   status: number
-  customer_name: number
-  customer_email: number
-  customer_phone: number
-  shipping_option_id: number
-  shipping_method: number
-  shipping_country: number
-  shipping_city: number
-  shipping_postal_code: number
-  shipping_street: number
-  shipping_building: number
-  shipping_apartment: number
-  shipping_price: number
-  pickup_point_id: number
-  pickup_point_name: number
-  store_id: number
-  store_name: number
-  payment_method: number
-  subtotal: number
   total: number
   created_at: number
+  customer_email: number
+  customer_name: number
+  customer_phone: number
+  payment_method: number
+  pickup_point_id: number
+  pickup_point_name: number
+  shipping_apartment: number
+  shipping_building: number
+  shipping_city: number
+  shipping_country: number
+  shipping_method: number
+  shipping_option_id: number
+  shipping_postal_code: number
+  shipping_price: number
+  shipping_street: number
+  store_id: number
+  store_name: number
+  subtotal: number
+  tracking_carrier: number
+  tracking_number: number
   _all: number
 }
 
@@ -127,97 +133,103 @@ export type OrdersCountAggregateOutputType = {
 export type OrdersAvgAggregateInputType = {
   id?: true
   user_id?: true
+  total?: true
   shipping_option_id?: true
   shipping_price?: true
   subtotal?: true
-  total?: true
 }
 
 export type OrdersSumAggregateInputType = {
   id?: true
   user_id?: true
+  total?: true
   shipping_option_id?: true
   shipping_price?: true
   subtotal?: true
-  total?: true
 }
 
 export type OrdersMinAggregateInputType = {
   id?: true
   user_id?: true
   status?: true
-  customer_name?: true
-  customer_email?: true
-  customer_phone?: true
-  shipping_option_id?: true
-  shipping_method?: true
-  shipping_country?: true
-  shipping_city?: true
-  shipping_postal_code?: true
-  shipping_street?: true
-  shipping_building?: true
-  shipping_apartment?: true
-  shipping_price?: true
-  pickup_point_id?: true
-  pickup_point_name?: true
-  store_id?: true
-  store_name?: true
-  payment_method?: true
-  subtotal?: true
   total?: true
   created_at?: true
+  customer_email?: true
+  customer_name?: true
+  customer_phone?: true
+  payment_method?: true
+  pickup_point_id?: true
+  pickup_point_name?: true
+  shipping_apartment?: true
+  shipping_building?: true
+  shipping_city?: true
+  shipping_country?: true
+  shipping_method?: true
+  shipping_option_id?: true
+  shipping_postal_code?: true
+  shipping_price?: true
+  shipping_street?: true
+  store_id?: true
+  store_name?: true
+  subtotal?: true
+  tracking_carrier?: true
+  tracking_number?: true
 }
 
 export type OrdersMaxAggregateInputType = {
   id?: true
   user_id?: true
   status?: true
-  customer_name?: true
-  customer_email?: true
-  customer_phone?: true
-  shipping_option_id?: true
-  shipping_method?: true
-  shipping_country?: true
-  shipping_city?: true
-  shipping_postal_code?: true
-  shipping_street?: true
-  shipping_building?: true
-  shipping_apartment?: true
-  shipping_price?: true
-  pickup_point_id?: true
-  pickup_point_name?: true
-  store_id?: true
-  store_name?: true
-  payment_method?: true
-  subtotal?: true
   total?: true
   created_at?: true
+  customer_email?: true
+  customer_name?: true
+  customer_phone?: true
+  payment_method?: true
+  pickup_point_id?: true
+  pickup_point_name?: true
+  shipping_apartment?: true
+  shipping_building?: true
+  shipping_city?: true
+  shipping_country?: true
+  shipping_method?: true
+  shipping_option_id?: true
+  shipping_postal_code?: true
+  shipping_price?: true
+  shipping_street?: true
+  store_id?: true
+  store_name?: true
+  subtotal?: true
+  tracking_carrier?: true
+  tracking_number?: true
 }
 
 export type OrdersCountAggregateInputType = {
   id?: true
   user_id?: true
   status?: true
-  customer_name?: true
-  customer_email?: true
-  customer_phone?: true
-  shipping_option_id?: true
-  shipping_method?: true
-  shipping_country?: true
-  shipping_city?: true
-  shipping_postal_code?: true
-  shipping_street?: true
-  shipping_building?: true
-  shipping_apartment?: true
-  shipping_price?: true
-  pickup_point_id?: true
-  pickup_point_name?: true
-  store_id?: true
-  store_name?: true
-  payment_method?: true
-  subtotal?: true
   total?: true
   created_at?: true
+  customer_email?: true
+  customer_name?: true
+  customer_phone?: true
+  payment_method?: true
+  pickup_point_id?: true
+  pickup_point_name?: true
+  shipping_apartment?: true
+  shipping_building?: true
+  shipping_city?: true
+  shipping_country?: true
+  shipping_method?: true
+  shipping_option_id?: true
+  shipping_postal_code?: true
+  shipping_price?: true
+  shipping_street?: true
+  store_id?: true
+  store_name?: true
+  subtotal?: true
+  tracking_carrier?: true
+  tracking_number?: true
   _all?: true
 }
 
@@ -311,26 +323,28 @@ export type OrdersGroupByOutputType = {
   id: number
   user_id: number | null
   status: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country: string | null
-  shipping_city: string | null
-  shipping_postal_code: string | null
-  shipping_street: string | null
-  shipping_building: string | null
-  shipping_apartment: string | null
-  shipping_price: runtime.Decimal
-  pickup_point_id: string | null
-  pickup_point_name: string | null
-  store_id: string | null
-  store_name: string | null
-  payment_method: string
-  subtotal: runtime.Decimal
   total: runtime.Decimal
   created_at: Date | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id: string | null
+  pickup_point_name: string | null
+  shipping_apartment: string | null
+  shipping_building: string | null
+  shipping_city: string | null
+  shipping_country: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code: string | null
+  shipping_price: runtime.Decimal
+  shipping_street: string | null
+  store_id: string | null
+  store_name: string | null
+  subtotal: runtime.Decimal
+  tracking_carrier: string | null
+  tracking_number: string | null
   _count: OrdersCountAggregateOutputType | null
   _avg: OrdersAvgAggregateOutputType | null
   _sum: OrdersSumAggregateOutputType | null
@@ -360,60 +374,70 @@ export type ordersWhereInput = {
   id?: Prisma.IntFilter<"orders"> | number
   user_id?: Prisma.IntNullableFilter<"orders"> | number | null
   status?: Prisma.StringFilter<"orders"> | string
-  customer_name?: Prisma.StringFilter<"orders"> | string
-  customer_email?: Prisma.StringFilter<"orders"> | string
-  customer_phone?: Prisma.StringFilter<"orders"> | string
-  shipping_option_id?: Prisma.IntFilter<"orders"> | number
-  shipping_method?: Prisma.StringFilter<"orders"> | string
-  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  payment_method?: Prisma.StringFilter<"orders"> | string
-  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"orders"> | Date | string | null
-  shipping_options?: Prisma.XOR<Prisma.Shipping_optionsScalarRelationFilter, Prisma.shipping_optionsWhereInput>
+  customer_email?: Prisma.StringFilter<"orders"> | string
+  customer_name?: Prisma.StringFilter<"orders"> | string
+  customer_phone?: Prisma.StringFilter<"orders"> | string
+  payment_method?: Prisma.StringFilter<"orders"> | string
+  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_method?: Prisma.StringFilter<"orders"> | string
+  shipping_option_id?: Prisma.IntFilter<"orders"> | number
+  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.StringNullableFilter<"orders"> | string | null
+  tracking_number?: Prisma.StringNullableFilter<"orders"> | string | null
+  customer_messages?: Prisma.Order_customer_messagesListRelationFilter
   order_items?: Prisma.Order_itemsListRelationFilter
-  payments?: Prisma.PaymentsListRelationFilter
+  return_requests?: Prisma.Order_return_requestsListRelationFilter
+  status_history?: Prisma.Order_status_historyListRelationFilter
+  shipping_options?: Prisma.XOR<Prisma.Shipping_optionsScalarRelationFilter, Prisma.shipping_optionsWhereInput>
   users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  payments?: Prisma.PaymentsListRelationFilter
 }
 
 export type ordersOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  customer_name?: Prisma.SortOrder
-  customer_email?: Prisma.SortOrder
-  customer_phone?: Prisma.SortOrder
-  shipping_option_id?: Prisma.SortOrder
-  shipping_method?: Prisma.SortOrder
-  shipping_country?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_city?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_postal_code?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_street?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_building?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_apartment?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_price?: Prisma.SortOrder
-  pickup_point_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  pickup_point_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  store_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  store_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  payment_method?: Prisma.SortOrder
-  subtotal?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_options?: Prisma.shipping_optionsOrderByWithRelationInput
+  customer_email?: Prisma.SortOrder
+  customer_name?: Prisma.SortOrder
+  customer_phone?: Prisma.SortOrder
+  payment_method?: Prisma.SortOrder
+  pickup_point_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  pickup_point_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_apartment?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_building?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_country?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_method?: Prisma.SortOrder
+  shipping_option_id?: Prisma.SortOrder
+  shipping_postal_code?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_price?: Prisma.SortOrder
+  shipping_street?: Prisma.SortOrderInput | Prisma.SortOrder
+  store_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  store_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tracking_carrier?: Prisma.SortOrderInput | Prisma.SortOrder
+  tracking_number?: Prisma.SortOrderInput | Prisma.SortOrder
+  customer_messages?: Prisma.order_customer_messagesOrderByRelationAggregateInput
   order_items?: Prisma.order_itemsOrderByRelationAggregateInput
-  payments?: Prisma.paymentsOrderByRelationAggregateInput
+  return_requests?: Prisma.order_return_requestsOrderByRelationAggregateInput
+  status_history?: Prisma.order_status_historyOrderByRelationAggregateInput
+  shipping_options?: Prisma.shipping_optionsOrderByWithRelationInput
   users?: Prisma.usersOrderByWithRelationInput
+  payments?: Prisma.paymentsOrderByRelationAggregateInput
 }
 
 export type ordersWhereUniqueInput = Prisma.AtLeast<{
@@ -423,56 +447,63 @@ export type ordersWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ordersWhereInput | Prisma.ordersWhereInput[]
   user_id?: Prisma.IntNullableFilter<"orders"> | number | null
   status?: Prisma.StringFilter<"orders"> | string
-  customer_name?: Prisma.StringFilter<"orders"> | string
-  customer_email?: Prisma.StringFilter<"orders"> | string
-  customer_phone?: Prisma.StringFilter<"orders"> | string
-  shipping_option_id?: Prisma.IntFilter<"orders"> | number
-  shipping_method?: Prisma.StringFilter<"orders"> | string
-  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  payment_method?: Prisma.StringFilter<"orders"> | string
-  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"orders"> | Date | string | null
-  shipping_options?: Prisma.XOR<Prisma.Shipping_optionsScalarRelationFilter, Prisma.shipping_optionsWhereInput>
+  customer_email?: Prisma.StringFilter<"orders"> | string
+  customer_name?: Prisma.StringFilter<"orders"> | string
+  customer_phone?: Prisma.StringFilter<"orders"> | string
+  payment_method?: Prisma.StringFilter<"orders"> | string
+  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_method?: Prisma.StringFilter<"orders"> | string
+  shipping_option_id?: Prisma.IntFilter<"orders"> | number
+  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.StringNullableFilter<"orders"> | string | null
+  tracking_number?: Prisma.StringNullableFilter<"orders"> | string | null
+  customer_messages?: Prisma.Order_customer_messagesListRelationFilter
   order_items?: Prisma.Order_itemsListRelationFilter
-  payments?: Prisma.PaymentsListRelationFilter
+  return_requests?: Prisma.Order_return_requestsListRelationFilter
+  status_history?: Prisma.Order_status_historyListRelationFilter
+  shipping_options?: Prisma.XOR<Prisma.Shipping_optionsScalarRelationFilter, Prisma.shipping_optionsWhereInput>
   users?: Prisma.XOR<Prisma.UsersNullableScalarRelationFilter, Prisma.usersWhereInput> | null
+  payments?: Prisma.PaymentsListRelationFilter
 }, "id">
 
 export type ordersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
-  customer_name?: Prisma.SortOrder
-  customer_email?: Prisma.SortOrder
-  customer_phone?: Prisma.SortOrder
-  shipping_option_id?: Prisma.SortOrder
-  shipping_method?: Prisma.SortOrder
-  shipping_country?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_city?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_postal_code?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_street?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_building?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_apartment?: Prisma.SortOrderInput | Prisma.SortOrder
-  shipping_price?: Prisma.SortOrder
-  pickup_point_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  pickup_point_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  store_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  store_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  payment_method?: Prisma.SortOrder
-  subtotal?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  customer_email?: Prisma.SortOrder
+  customer_name?: Prisma.SortOrder
+  customer_phone?: Prisma.SortOrder
+  payment_method?: Prisma.SortOrder
+  pickup_point_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  pickup_point_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_apartment?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_building?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_city?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_country?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_method?: Prisma.SortOrder
+  shipping_option_id?: Prisma.SortOrder
+  shipping_postal_code?: Prisma.SortOrderInput | Prisma.SortOrder
+  shipping_price?: Prisma.SortOrder
+  shipping_street?: Prisma.SortOrderInput | Prisma.SortOrder
+  store_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  store_name?: Prisma.SortOrderInput | Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tracking_carrier?: Prisma.SortOrderInput | Prisma.SortOrder
+  tracking_number?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ordersCountOrderByAggregateInput
   _avg?: Prisma.ordersAvgOrderByAggregateInput
   _max?: Prisma.ordersMaxOrderByAggregateInput
@@ -487,135 +518,157 @@ export type ordersScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"orders"> | number
   user_id?: Prisma.IntNullableWithAggregatesFilter<"orders"> | number | null
   status?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  customer_name?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  customer_email?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  customer_phone?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  shipping_option_id?: Prisma.IntWithAggregatesFilter<"orders"> | number
-  shipping_method?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  shipping_country?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_city?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_postal_code?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_street?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_building?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_apartment?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  shipping_price?: Prisma.DecimalWithAggregatesFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  pickup_point_name?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  store_id?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  store_name?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
-  payment_method?: Prisma.StringWithAggregatesFilter<"orders"> | string
-  subtotal?: Prisma.DecimalWithAggregatesFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalWithAggregatesFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"orders"> | Date | string | null
+  customer_email?: Prisma.StringWithAggregatesFilter<"orders"> | string
+  customer_name?: Prisma.StringWithAggregatesFilter<"orders"> | string
+  customer_phone?: Prisma.StringWithAggregatesFilter<"orders"> | string
+  payment_method?: Prisma.StringWithAggregatesFilter<"orders"> | string
+  pickup_point_id?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  pickup_point_name?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_apartment?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_building?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_city?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_country?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_method?: Prisma.StringWithAggregatesFilter<"orders"> | string
+  shipping_option_id?: Prisma.IntWithAggregatesFilter<"orders"> | number
+  shipping_postal_code?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  shipping_price?: Prisma.DecimalWithAggregatesFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  store_id?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  store_name?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  subtotal?: Prisma.DecimalWithAggregatesFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
+  tracking_number?: Prisma.StringNullableWithAggregatesFilter<"orders"> | string | null
 }
 
 export type ordersCreateInput = {
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
-  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
-  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
   users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersUncheckedCreateInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
-  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
   users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
@@ -623,75 +676,81 @@ export type ordersCreateManyInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
 }
 
 export type ordersUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ordersUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type OrdersScalarRelationFilter = {
@@ -703,96 +762,102 @@ export type ordersCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  customer_name?: Prisma.SortOrder
-  customer_email?: Prisma.SortOrder
-  customer_phone?: Prisma.SortOrder
-  shipping_option_id?: Prisma.SortOrder
-  shipping_method?: Prisma.SortOrder
-  shipping_country?: Prisma.SortOrder
-  shipping_city?: Prisma.SortOrder
-  shipping_postal_code?: Prisma.SortOrder
-  shipping_street?: Prisma.SortOrder
-  shipping_building?: Prisma.SortOrder
-  shipping_apartment?: Prisma.SortOrder
-  shipping_price?: Prisma.SortOrder
-  pickup_point_id?: Prisma.SortOrder
-  pickup_point_name?: Prisma.SortOrder
-  store_id?: Prisma.SortOrder
-  store_name?: Prisma.SortOrder
-  payment_method?: Prisma.SortOrder
-  subtotal?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  customer_email?: Prisma.SortOrder
+  customer_name?: Prisma.SortOrder
+  customer_phone?: Prisma.SortOrder
+  payment_method?: Prisma.SortOrder
+  pickup_point_id?: Prisma.SortOrder
+  pickup_point_name?: Prisma.SortOrder
+  shipping_apartment?: Prisma.SortOrder
+  shipping_building?: Prisma.SortOrder
+  shipping_city?: Prisma.SortOrder
+  shipping_country?: Prisma.SortOrder
+  shipping_method?: Prisma.SortOrder
+  shipping_option_id?: Prisma.SortOrder
+  shipping_postal_code?: Prisma.SortOrder
+  shipping_price?: Prisma.SortOrder
+  shipping_street?: Prisma.SortOrder
+  store_id?: Prisma.SortOrder
+  store_name?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tracking_carrier?: Prisma.SortOrder
+  tracking_number?: Prisma.SortOrder
 }
 
 export type ordersAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  total?: Prisma.SortOrder
   shipping_option_id?: Prisma.SortOrder
   shipping_price?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
-  total?: Prisma.SortOrder
 }
 
 export type ordersMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  customer_name?: Prisma.SortOrder
-  customer_email?: Prisma.SortOrder
-  customer_phone?: Prisma.SortOrder
-  shipping_option_id?: Prisma.SortOrder
-  shipping_method?: Prisma.SortOrder
-  shipping_country?: Prisma.SortOrder
-  shipping_city?: Prisma.SortOrder
-  shipping_postal_code?: Prisma.SortOrder
-  shipping_street?: Prisma.SortOrder
-  shipping_building?: Prisma.SortOrder
-  shipping_apartment?: Prisma.SortOrder
-  shipping_price?: Prisma.SortOrder
-  pickup_point_id?: Prisma.SortOrder
-  pickup_point_name?: Prisma.SortOrder
-  store_id?: Prisma.SortOrder
-  store_name?: Prisma.SortOrder
-  payment_method?: Prisma.SortOrder
-  subtotal?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  customer_email?: Prisma.SortOrder
+  customer_name?: Prisma.SortOrder
+  customer_phone?: Prisma.SortOrder
+  payment_method?: Prisma.SortOrder
+  pickup_point_id?: Prisma.SortOrder
+  pickup_point_name?: Prisma.SortOrder
+  shipping_apartment?: Prisma.SortOrder
+  shipping_building?: Prisma.SortOrder
+  shipping_city?: Prisma.SortOrder
+  shipping_country?: Prisma.SortOrder
+  shipping_method?: Prisma.SortOrder
+  shipping_option_id?: Prisma.SortOrder
+  shipping_postal_code?: Prisma.SortOrder
+  shipping_price?: Prisma.SortOrder
+  shipping_street?: Prisma.SortOrder
+  store_id?: Prisma.SortOrder
+  store_name?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tracking_carrier?: Prisma.SortOrder
+  tracking_number?: Prisma.SortOrder
 }
 
 export type ordersMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  customer_name?: Prisma.SortOrder
-  customer_email?: Prisma.SortOrder
-  customer_phone?: Prisma.SortOrder
-  shipping_option_id?: Prisma.SortOrder
-  shipping_method?: Prisma.SortOrder
-  shipping_country?: Prisma.SortOrder
-  shipping_city?: Prisma.SortOrder
-  shipping_postal_code?: Prisma.SortOrder
-  shipping_street?: Prisma.SortOrder
-  shipping_building?: Prisma.SortOrder
-  shipping_apartment?: Prisma.SortOrder
-  shipping_price?: Prisma.SortOrder
-  pickup_point_id?: Prisma.SortOrder
-  pickup_point_name?: Prisma.SortOrder
-  store_id?: Prisma.SortOrder
-  store_name?: Prisma.SortOrder
-  payment_method?: Prisma.SortOrder
-  subtotal?: Prisma.SortOrder
   total?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
+  customer_email?: Prisma.SortOrder
+  customer_name?: Prisma.SortOrder
+  customer_phone?: Prisma.SortOrder
+  payment_method?: Prisma.SortOrder
+  pickup_point_id?: Prisma.SortOrder
+  pickup_point_name?: Prisma.SortOrder
+  shipping_apartment?: Prisma.SortOrder
+  shipping_building?: Prisma.SortOrder
+  shipping_city?: Prisma.SortOrder
+  shipping_country?: Prisma.SortOrder
+  shipping_method?: Prisma.SortOrder
+  shipping_option_id?: Prisma.SortOrder
+  shipping_postal_code?: Prisma.SortOrder
+  shipping_price?: Prisma.SortOrder
+  shipping_street?: Prisma.SortOrder
+  store_id?: Prisma.SortOrder
+  store_name?: Prisma.SortOrder
+  subtotal?: Prisma.SortOrder
+  tracking_carrier?: Prisma.SortOrder
+  tracking_number?: Prisma.SortOrder
 }
 
 export type ordersSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  total?: Prisma.SortOrder
   shipping_option_id?: Prisma.SortOrder
   shipping_price?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
-  total?: Prisma.SortOrder
 }
 
 export type OrdersListRelationFilter = {
@@ -917,56 +982,108 @@ export type ordersUncheckedUpdateManyWithoutUsersNestedInput = {
   deleteMany?: Prisma.ordersScalarWhereInput | Prisma.ordersScalarWhereInput[]
 }
 
+export type ordersCreateNestedOneWithoutStatus_historyInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutStatus_historyInput, Prisma.ordersUncheckedCreateWithoutStatus_historyInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutStatus_historyInput
+  connect?: Prisma.ordersWhereUniqueInput
+}
+
+export type ordersUpdateOneRequiredWithoutStatus_historyNestedInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutStatus_historyInput, Prisma.ordersUncheckedCreateWithoutStatus_historyInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutStatus_historyInput
+  upsert?: Prisma.ordersUpsertWithoutStatus_historyInput
+  connect?: Prisma.ordersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ordersUpdateToOneWithWhereWithoutStatus_historyInput, Prisma.ordersUpdateWithoutStatus_historyInput>, Prisma.ordersUncheckedUpdateWithoutStatus_historyInput>
+}
+
+export type ordersCreateNestedOneWithoutReturn_requestsInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutReturn_requestsInput, Prisma.ordersUncheckedCreateWithoutReturn_requestsInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutReturn_requestsInput
+  connect?: Prisma.ordersWhereUniqueInput
+}
+
+export type ordersUpdateOneRequiredWithoutReturn_requestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutReturn_requestsInput, Prisma.ordersUncheckedCreateWithoutReturn_requestsInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutReturn_requestsInput
+  upsert?: Prisma.ordersUpsertWithoutReturn_requestsInput
+  connect?: Prisma.ordersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ordersUpdateToOneWithWhereWithoutReturn_requestsInput, Prisma.ordersUpdateWithoutReturn_requestsInput>, Prisma.ordersUncheckedUpdateWithoutReturn_requestsInput>
+}
+
+export type ordersCreateNestedOneWithoutCustomer_messagesInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutCustomer_messagesInput, Prisma.ordersUncheckedCreateWithoutCustomer_messagesInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutCustomer_messagesInput
+  connect?: Prisma.ordersWhereUniqueInput
+}
+
+export type ordersUpdateOneRequiredWithoutCustomer_messagesNestedInput = {
+  create?: Prisma.XOR<Prisma.ordersCreateWithoutCustomer_messagesInput, Prisma.ordersUncheckedCreateWithoutCustomer_messagesInput>
+  connectOrCreate?: Prisma.ordersCreateOrConnectWithoutCustomer_messagesInput
+  upsert?: Prisma.ordersUpsertWithoutCustomer_messagesInput
+  connect?: Prisma.ordersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ordersUpdateToOneWithWhereWithoutCustomer_messagesInput, Prisma.ordersUpdateWithoutCustomer_messagesInput>, Prisma.ordersUncheckedUpdateWithoutCustomer_messagesInput>
+}
+
 export type ordersCreateWithoutOrder_itemsInput = {
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
   shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
-  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
   users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersUncheckedCreateWithoutOrder_itemsInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
 }
 
@@ -988,80 +1105,95 @@ export type ordersUpdateToOneWithWhereWithoutOrder_itemsInput = {
 
 export type ordersUpdateWithoutOrder_itemsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
   shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
-  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
   users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersUncheckedUpdateWithoutOrder_itemsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersCreateWithoutPaymentsInput = {
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
-  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
   users?: Prisma.usersCreateNestedOneWithoutOrdersInput
 }
 
@@ -1069,27 +1201,32 @@ export type ordersUncheckedCreateWithoutPaymentsInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersCreateOrConnectWithoutPaymentsInput = {
@@ -1110,27 +1247,32 @@ export type ordersUpdateToOneWithWhereWithoutPaymentsInput = {
 
 export type ordersUpdateWithoutPaymentsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
   users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
 }
 
@@ -1138,79 +1280,94 @@ export type ordersUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersCreateWithoutShipping_optionsInput = {
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
-  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
   users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersUncheckedCreateWithoutShipping_optionsInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
 }
 
@@ -1247,78 +1404,90 @@ export type ordersScalarWhereInput = {
   id?: Prisma.IntFilter<"orders"> | number
   user_id?: Prisma.IntNullableFilter<"orders"> | number | null
   status?: Prisma.StringFilter<"orders"> | string
-  customer_name?: Prisma.StringFilter<"orders"> | string
-  customer_email?: Prisma.StringFilter<"orders"> | string
-  customer_phone?: Prisma.StringFilter<"orders"> | string
-  shipping_option_id?: Prisma.IntFilter<"orders"> | number
-  shipping_method?: Prisma.StringFilter<"orders"> | string
-  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
-  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
-  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
-  payment_method?: Prisma.StringFilter<"orders"> | string
-  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.DateTimeNullableFilter<"orders"> | Date | string | null
+  customer_email?: Prisma.StringFilter<"orders"> | string
+  customer_name?: Prisma.StringFilter<"orders"> | string
+  customer_phone?: Prisma.StringFilter<"orders"> | string
+  payment_method?: Prisma.StringFilter<"orders"> | string
+  pickup_point_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  pickup_point_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_apartment?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_building?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_city?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_country?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_method?: Prisma.StringFilter<"orders"> | string
+  shipping_option_id?: Prisma.IntFilter<"orders"> | number
+  shipping_postal_code?: Prisma.StringNullableFilter<"orders"> | string | null
+  shipping_price?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_id?: Prisma.StringNullableFilter<"orders"> | string | null
+  store_name?: Prisma.StringNullableFilter<"orders"> | string | null
+  subtotal?: Prisma.DecimalFilter<"orders"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.StringNullableFilter<"orders"> | string | null
+  tracking_number?: Prisma.StringNullableFilter<"orders"> | string | null
 }
 
 export type ordersCreateWithoutUsersInput = {
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
-  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
   payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
 }
 
 export type ordersUncheckedCreateWithoutUsersInput = {
   id?: number
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
   order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
   payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
 }
 
@@ -1348,81 +1517,519 @@ export type ordersUpdateManyWithWhereWithoutUsersInput = {
   data: Prisma.XOR<Prisma.ordersUpdateManyMutationInput, Prisma.ordersUncheckedUpdateManyWithoutUsersInput>
 }
 
+export type ordersCreateWithoutStatus_historyInput = {
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
+  order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersUncheckedCreateWithoutStatus_historyInput = {
+  id?: number
+  user_id?: number | null
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
+  order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersCreateOrConnectWithoutStatus_historyInput = {
+  where: Prisma.ordersWhereUniqueInput
+  create: Prisma.XOR<Prisma.ordersCreateWithoutStatus_historyInput, Prisma.ordersUncheckedCreateWithoutStatus_historyInput>
+}
+
+export type ordersUpsertWithoutStatus_historyInput = {
+  update: Prisma.XOR<Prisma.ordersUpdateWithoutStatus_historyInput, Prisma.ordersUncheckedUpdateWithoutStatus_historyInput>
+  create: Prisma.XOR<Prisma.ordersCreateWithoutStatus_historyInput, Prisma.ordersUncheckedCreateWithoutStatus_historyInput>
+  where?: Prisma.ordersWhereInput
+}
+
+export type ordersUpdateToOneWithWhereWithoutStatus_historyInput = {
+  where?: Prisma.ordersWhereInput
+  data: Prisma.XOR<Prisma.ordersUpdateWithoutStatus_historyInput, Prisma.ordersUncheckedUpdateWithoutStatus_historyInput>
+}
+
+export type ordersUpdateWithoutStatus_historyInput = {
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
+  order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
+}
+
+export type ordersUncheckedUpdateWithoutStatus_historyInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
+  order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
+export type ordersCreateWithoutReturn_requestsInput = {
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesCreateNestedManyWithoutOrdersInput
+  order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersUncheckedCreateWithoutReturn_requestsInput = {
+  id?: number
+  user_id?: number | null
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedCreateNestedManyWithoutOrdersInput
+  order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersCreateOrConnectWithoutReturn_requestsInput = {
+  where: Prisma.ordersWhereUniqueInput
+  create: Prisma.XOR<Prisma.ordersCreateWithoutReturn_requestsInput, Prisma.ordersUncheckedCreateWithoutReturn_requestsInput>
+}
+
+export type ordersUpsertWithoutReturn_requestsInput = {
+  update: Prisma.XOR<Prisma.ordersUpdateWithoutReturn_requestsInput, Prisma.ordersUncheckedUpdateWithoutReturn_requestsInput>
+  create: Prisma.XOR<Prisma.ordersCreateWithoutReturn_requestsInput, Prisma.ordersUncheckedCreateWithoutReturn_requestsInput>
+  where?: Prisma.ordersWhereInput
+}
+
+export type ordersUpdateToOneWithWhereWithoutReturn_requestsInput = {
+  where?: Prisma.ordersWhereInput
+  data: Prisma.XOR<Prisma.ordersUpdateWithoutReturn_requestsInput, Prisma.ordersUncheckedUpdateWithoutReturn_requestsInput>
+}
+
+export type ordersUpdateWithoutReturn_requestsInput = {
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
+  order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
+}
+
+export type ordersUncheckedUpdateWithoutReturn_requestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
+  order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
+export type ordersCreateWithoutCustomer_messagesInput = {
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  order_items?: Prisma.order_itemsCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyCreateNestedManyWithoutOrdersInput
+  shipping_options: Prisma.shipping_optionsCreateNestedOneWithoutOrdersInput
+  users?: Prisma.usersCreateNestedOneWithoutOrdersInput
+  payments?: Prisma.paymentsCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersUncheckedCreateWithoutCustomer_messagesInput = {
+  id?: number
+  user_id?: number | null
+  status?: string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
+  order_items?: Prisma.order_itemsUncheckedCreateNestedManyWithoutOrdersInput
+  return_requests?: Prisma.order_return_requestsUncheckedCreateNestedManyWithoutOrdersInput
+  status_history?: Prisma.order_status_historyUncheckedCreateNestedManyWithoutOrdersInput
+  payments?: Prisma.paymentsUncheckedCreateNestedManyWithoutOrdersInput
+}
+
+export type ordersCreateOrConnectWithoutCustomer_messagesInput = {
+  where: Prisma.ordersWhereUniqueInput
+  create: Prisma.XOR<Prisma.ordersCreateWithoutCustomer_messagesInput, Prisma.ordersUncheckedCreateWithoutCustomer_messagesInput>
+}
+
+export type ordersUpsertWithoutCustomer_messagesInput = {
+  update: Prisma.XOR<Prisma.ordersUpdateWithoutCustomer_messagesInput, Prisma.ordersUncheckedUpdateWithoutCustomer_messagesInput>
+  create: Prisma.XOR<Prisma.ordersCreateWithoutCustomer_messagesInput, Prisma.ordersUncheckedCreateWithoutCustomer_messagesInput>
+  where?: Prisma.ordersWhereInput
+}
+
+export type ordersUpdateToOneWithWhereWithoutCustomer_messagesInput = {
+  where?: Prisma.ordersWhereInput
+  data: Prisma.XOR<Prisma.ordersUpdateWithoutCustomer_messagesInput, Prisma.ordersUncheckedUpdateWithoutCustomer_messagesInput>
+}
+
+export type ordersUpdateWithoutCustomer_messagesInput = {
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
+}
+
+export type ordersUncheckedUpdateWithoutCustomer_messagesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
+}
+
 export type ordersCreateManyShipping_optionsInput = {
   id?: number
   user_id?: number | null
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
 }
 
 export type ordersUpdateWithoutShipping_optionsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
-  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
   users?: Prisma.usersUpdateOneWithoutOrdersNestedInput
+  payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersUncheckedUpdateWithoutShipping_optionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
@@ -1430,128 +2037,144 @@ export type ordersUncheckedUpdateManyWithoutShipping_optionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ordersCreateManyUsersInput = {
   id?: number
   status?: string
-  customer_name: string
-  customer_email: string
-  customer_phone: string
-  shipping_option_id: number
-  shipping_method: string
-  shipping_country?: string | null
-  shipping_city?: string | null
-  shipping_postal_code?: string | null
-  shipping_street?: string | null
-  shipping_building?: string | null
-  shipping_apartment?: string | null
-  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: string | null
-  pickup_point_name?: string | null
-  store_id?: string | null
-  store_name?: string | null
-  payment_method: string
-  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Date | string | null
+  customer_email: string
+  customer_name: string
+  customer_phone: string
+  payment_method: string
+  pickup_point_id?: string | null
+  pickup_point_name?: string | null
+  shipping_apartment?: string | null
+  shipping_building?: string | null
+  shipping_city?: string | null
+  shipping_country?: string | null
+  shipping_method: string
+  shipping_option_id: number
+  shipping_postal_code?: string | null
+  shipping_price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: string | null
+  store_id?: string | null
+  store_name?: string | null
+  subtotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: string | null
+  tracking_number?: string | null
 }
 
 export type ordersUpdateWithoutUsersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUpdateManyWithoutOrdersNestedInput
+  shipping_options?: Prisma.shipping_optionsUpdateOneRequiredWithoutOrdersNestedInput
   payments?: Prisma.paymentsUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customer_messages?: Prisma.order_customer_messagesUncheckedUpdateManyWithoutOrdersNestedInput
   order_items?: Prisma.order_itemsUncheckedUpdateManyWithoutOrdersNestedInput
+  return_requests?: Prisma.order_return_requestsUncheckedUpdateManyWithoutOrdersNestedInput
+  status_history?: Prisma.order_status_historyUncheckedUpdateManyWithoutOrdersNestedInput
   payments?: Prisma.paymentsUncheckedUpdateManyWithoutOrdersNestedInput
 }
 
 export type ordersUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
-  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
-  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
-  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
-  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customer_email?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_name?: Prisma.StringFieldUpdateOperationsInput | string
+  customer_phone?: Prisma.StringFieldUpdateOperationsInput | string
+  payment_method?: Prisma.StringFieldUpdateOperationsInput | string
+  pickup_point_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pickup_point_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_apartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_building?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_method?: Prisma.StringFieldUpdateOperationsInput | string
+  shipping_option_id?: Prisma.IntFieldUpdateOperationsInput | number
+  shipping_postal_code?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shipping_price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  shipping_street?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  store_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tracking_carrier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1560,12 +2183,18 @@ export type ordersUncheckedUpdateManyWithoutUsersInput = {
  */
 
 export type OrdersCountOutputType = {
+  customer_messages: number
   order_items: number
+  return_requests: number
+  status_history: number
   payments: number
 }
 
 export type OrdersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  customer_messages?: boolean | OrdersCountOutputTypeCountCustomer_messagesArgs
   order_items?: boolean | OrdersCountOutputTypeCountOrder_itemsArgs
+  return_requests?: boolean | OrdersCountOutputTypeCountReturn_requestsArgs
+  status_history?: boolean | OrdersCountOutputTypeCountStatus_historyArgs
   payments?: boolean | OrdersCountOutputTypeCountPaymentsArgs
 }
 
@@ -1582,8 +2211,29 @@ export type OrdersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * OrdersCountOutputType without action
  */
+export type OrdersCountOutputTypeCountCustomer_messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.order_customer_messagesWhereInput
+}
+
+/**
+ * OrdersCountOutputType without action
+ */
 export type OrdersCountOutputTypeCountOrder_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.order_itemsWhereInput
+}
+
+/**
+ * OrdersCountOutputType without action
+ */
+export type OrdersCountOutputTypeCountReturn_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.order_return_requestsWhereInput
+}
+
+/**
+ * OrdersCountOutputType without action
+ */
+export type OrdersCountOutputTypeCountStatus_historyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.order_status_historyWhereInput
 }
 
 /**
@@ -1598,30 +2248,35 @@ export type ordersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   user_id?: boolean
   status?: boolean
-  customer_name?: boolean
-  customer_email?: boolean
-  customer_phone?: boolean
-  shipping_option_id?: boolean
-  shipping_method?: boolean
-  shipping_country?: boolean
-  shipping_city?: boolean
-  shipping_postal_code?: boolean
-  shipping_street?: boolean
-  shipping_building?: boolean
-  shipping_apartment?: boolean
-  shipping_price?: boolean
-  pickup_point_id?: boolean
-  pickup_point_name?: boolean
-  store_id?: boolean
-  store_name?: boolean
-  payment_method?: boolean
-  subtotal?: boolean
   total?: boolean
   created_at?: boolean
-  shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
+  customer_email?: boolean
+  customer_name?: boolean
+  customer_phone?: boolean
+  payment_method?: boolean
+  pickup_point_id?: boolean
+  pickup_point_name?: boolean
+  shipping_apartment?: boolean
+  shipping_building?: boolean
+  shipping_city?: boolean
+  shipping_country?: boolean
+  shipping_method?: boolean
+  shipping_option_id?: boolean
+  shipping_postal_code?: boolean
+  shipping_price?: boolean
+  shipping_street?: boolean
+  store_id?: boolean
+  store_name?: boolean
+  subtotal?: boolean
+  tracking_carrier?: boolean
+  tracking_number?: boolean
+  customer_messages?: boolean | Prisma.orders$customer_messagesArgs<ExtArgs>
   order_items?: boolean | Prisma.orders$order_itemsArgs<ExtArgs>
-  payments?: boolean | Prisma.orders$paymentsArgs<ExtArgs>
+  return_requests?: boolean | Prisma.orders$return_requestsArgs<ExtArgs>
+  status_history?: boolean | Prisma.orders$status_historyArgs<ExtArgs>
+  shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.orders$usersArgs<ExtArgs>
+  payments?: boolean | Prisma.orders$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrdersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["orders"]>
 
@@ -1629,26 +2284,28 @@ export type ordersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   user_id?: boolean
   status?: boolean
-  customer_name?: boolean
-  customer_email?: boolean
-  customer_phone?: boolean
-  shipping_option_id?: boolean
-  shipping_method?: boolean
-  shipping_country?: boolean
-  shipping_city?: boolean
-  shipping_postal_code?: boolean
-  shipping_street?: boolean
-  shipping_building?: boolean
-  shipping_apartment?: boolean
-  shipping_price?: boolean
-  pickup_point_id?: boolean
-  pickup_point_name?: boolean
-  store_id?: boolean
-  store_name?: boolean
-  payment_method?: boolean
-  subtotal?: boolean
   total?: boolean
   created_at?: boolean
+  customer_email?: boolean
+  customer_name?: boolean
+  customer_phone?: boolean
+  payment_method?: boolean
+  pickup_point_id?: boolean
+  pickup_point_name?: boolean
+  shipping_apartment?: boolean
+  shipping_building?: boolean
+  shipping_city?: boolean
+  shipping_country?: boolean
+  shipping_method?: boolean
+  shipping_option_id?: boolean
+  shipping_postal_code?: boolean
+  shipping_price?: boolean
+  shipping_street?: boolean
+  store_id?: boolean
+  store_name?: boolean
+  subtotal?: boolean
+  tracking_carrier?: boolean
+  tracking_number?: boolean
   shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.orders$usersArgs<ExtArgs>
 }, ExtArgs["result"]["orders"]>
@@ -1657,26 +2314,28 @@ export type ordersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   user_id?: boolean
   status?: boolean
-  customer_name?: boolean
-  customer_email?: boolean
-  customer_phone?: boolean
-  shipping_option_id?: boolean
-  shipping_method?: boolean
-  shipping_country?: boolean
-  shipping_city?: boolean
-  shipping_postal_code?: boolean
-  shipping_street?: boolean
-  shipping_building?: boolean
-  shipping_apartment?: boolean
-  shipping_price?: boolean
-  pickup_point_id?: boolean
-  pickup_point_name?: boolean
-  store_id?: boolean
-  store_name?: boolean
-  payment_method?: boolean
-  subtotal?: boolean
   total?: boolean
   created_at?: boolean
+  customer_email?: boolean
+  customer_name?: boolean
+  customer_phone?: boolean
+  payment_method?: boolean
+  pickup_point_id?: boolean
+  pickup_point_name?: boolean
+  shipping_apartment?: boolean
+  shipping_building?: boolean
+  shipping_city?: boolean
+  shipping_country?: boolean
+  shipping_method?: boolean
+  shipping_option_id?: boolean
+  shipping_postal_code?: boolean
+  shipping_price?: boolean
+  shipping_street?: boolean
+  store_id?: boolean
+  store_name?: boolean
+  subtotal?: boolean
+  tracking_carrier?: boolean
+  tracking_number?: boolean
   shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.orders$usersArgs<ExtArgs>
 }, ExtArgs["result"]["orders"]>
@@ -1685,34 +2344,39 @@ export type ordersSelectScalar = {
   id?: boolean
   user_id?: boolean
   status?: boolean
-  customer_name?: boolean
-  customer_email?: boolean
-  customer_phone?: boolean
-  shipping_option_id?: boolean
-  shipping_method?: boolean
-  shipping_country?: boolean
-  shipping_city?: boolean
-  shipping_postal_code?: boolean
-  shipping_street?: boolean
-  shipping_building?: boolean
-  shipping_apartment?: boolean
-  shipping_price?: boolean
-  pickup_point_id?: boolean
-  pickup_point_name?: boolean
-  store_id?: boolean
-  store_name?: boolean
-  payment_method?: boolean
-  subtotal?: boolean
   total?: boolean
   created_at?: boolean
+  customer_email?: boolean
+  customer_name?: boolean
+  customer_phone?: boolean
+  payment_method?: boolean
+  pickup_point_id?: boolean
+  pickup_point_name?: boolean
+  shipping_apartment?: boolean
+  shipping_building?: boolean
+  shipping_city?: boolean
+  shipping_country?: boolean
+  shipping_method?: boolean
+  shipping_option_id?: boolean
+  shipping_postal_code?: boolean
+  shipping_price?: boolean
+  shipping_street?: boolean
+  store_id?: boolean
+  store_name?: boolean
+  subtotal?: boolean
+  tracking_carrier?: boolean
+  tracking_number?: boolean
 }
 
-export type ordersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "customer_name" | "customer_email" | "customer_phone" | "shipping_option_id" | "shipping_method" | "shipping_country" | "shipping_city" | "shipping_postal_code" | "shipping_street" | "shipping_building" | "shipping_apartment" | "shipping_price" | "pickup_point_id" | "pickup_point_name" | "store_id" | "store_name" | "payment_method" | "subtotal" | "total" | "created_at", ExtArgs["result"]["orders"]>
+export type ordersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "user_id" | "status" | "total" | "created_at" | "customer_email" | "customer_name" | "customer_phone" | "payment_method" | "pickup_point_id" | "pickup_point_name" | "shipping_apartment" | "shipping_building" | "shipping_city" | "shipping_country" | "shipping_method" | "shipping_option_id" | "shipping_postal_code" | "shipping_price" | "shipping_street" | "store_id" | "store_name" | "subtotal" | "tracking_carrier" | "tracking_number", ExtArgs["result"]["orders"]>
 export type ordersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
+  customer_messages?: boolean | Prisma.orders$customer_messagesArgs<ExtArgs>
   order_items?: boolean | Prisma.orders$order_itemsArgs<ExtArgs>
-  payments?: boolean | Prisma.orders$paymentsArgs<ExtArgs>
+  return_requests?: boolean | Prisma.orders$return_requestsArgs<ExtArgs>
+  status_history?: boolean | Prisma.orders$status_historyArgs<ExtArgs>
+  shipping_options?: boolean | Prisma.shipping_optionsDefaultArgs<ExtArgs>
   users?: boolean | Prisma.orders$usersArgs<ExtArgs>
+  payments?: boolean | Prisma.orders$paymentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrdersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ordersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1727,35 +2391,40 @@ export type ordersIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $ordersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "orders"
   objects: {
-    shipping_options: Prisma.$shipping_optionsPayload<ExtArgs>
+    customer_messages: Prisma.$order_customer_messagesPayload<ExtArgs>[]
     order_items: Prisma.$order_itemsPayload<ExtArgs>[]
-    payments: Prisma.$paymentsPayload<ExtArgs>[]
+    return_requests: Prisma.$order_return_requestsPayload<ExtArgs>[]
+    status_history: Prisma.$order_status_historyPayload<ExtArgs>[]
+    shipping_options: Prisma.$shipping_optionsPayload<ExtArgs>
     users: Prisma.$usersPayload<ExtArgs> | null
+    payments: Prisma.$paymentsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     user_id: number | null
     status: string
-    customer_name: string
-    customer_email: string
-    customer_phone: string
-    shipping_option_id: number
-    shipping_method: string
-    shipping_country: string | null
-    shipping_city: string | null
-    shipping_postal_code: string | null
-    shipping_street: string | null
-    shipping_building: string | null
-    shipping_apartment: string | null
-    shipping_price: runtime.Decimal
-    pickup_point_id: string | null
-    pickup_point_name: string | null
-    store_id: string | null
-    store_name: string | null
-    payment_method: string
-    subtotal: runtime.Decimal
     total: runtime.Decimal
     created_at: Date | null
+    customer_email: string
+    customer_name: string
+    customer_phone: string
+    payment_method: string
+    pickup_point_id: string | null
+    pickup_point_name: string | null
+    shipping_apartment: string | null
+    shipping_building: string | null
+    shipping_city: string | null
+    shipping_country: string | null
+    shipping_method: string
+    shipping_option_id: number
+    shipping_postal_code: string | null
+    shipping_price: runtime.Decimal
+    shipping_street: string | null
+    store_id: string | null
+    store_name: string | null
+    subtotal: runtime.Decimal
+    tracking_carrier: string | null
+    tracking_number: string | null
   }, ExtArgs["result"]["orders"]>
   composites: {}
 }
@@ -2150,10 +2819,13 @@ readonly fields: ordersFieldRefs;
  */
 export interface Prisma__ordersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  shipping_options<T extends Prisma.shipping_optionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.shipping_optionsDefaultArgs<ExtArgs>>): Prisma.Prisma__shipping_optionsClient<runtime.Types.Result.GetResult<Prisma.$shipping_optionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  customer_messages<T extends Prisma.orders$customer_messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$customer_messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$order_customer_messagesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   order_items<T extends Prisma.orders$order_itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$order_itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$order_itemsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  payments<T extends Prisma.orders$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  return_requests<T extends Prisma.orders$return_requestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$return_requestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$order_return_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  status_history<T extends Prisma.orders$status_historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$status_historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$order_status_historyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shipping_options<T extends Prisma.shipping_optionsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.shipping_optionsDefaultArgs<ExtArgs>>): Prisma.Prisma__shipping_optionsClient<runtime.Types.Result.GetResult<Prisma.$shipping_optionsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   users<T extends Prisma.orders$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$usersArgs<ExtArgs>>): Prisma.Prisma__usersClient<runtime.Types.Result.GetResult<Prisma.$usersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  payments<T extends Prisma.orders$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.orders$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$paymentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2186,26 +2858,28 @@ export interface ordersFieldRefs {
   readonly id: Prisma.FieldRef<"orders", 'Int'>
   readonly user_id: Prisma.FieldRef<"orders", 'Int'>
   readonly status: Prisma.FieldRef<"orders", 'String'>
-  readonly customer_name: Prisma.FieldRef<"orders", 'String'>
-  readonly customer_email: Prisma.FieldRef<"orders", 'String'>
-  readonly customer_phone: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_option_id: Prisma.FieldRef<"orders", 'Int'>
-  readonly shipping_method: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_country: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_city: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_postal_code: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_street: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_building: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_apartment: Prisma.FieldRef<"orders", 'String'>
-  readonly shipping_price: Prisma.FieldRef<"orders", 'Decimal'>
-  readonly pickup_point_id: Prisma.FieldRef<"orders", 'String'>
-  readonly pickup_point_name: Prisma.FieldRef<"orders", 'String'>
-  readonly store_id: Prisma.FieldRef<"orders", 'String'>
-  readonly store_name: Prisma.FieldRef<"orders", 'String'>
-  readonly payment_method: Prisma.FieldRef<"orders", 'String'>
-  readonly subtotal: Prisma.FieldRef<"orders", 'Decimal'>
   readonly total: Prisma.FieldRef<"orders", 'Decimal'>
   readonly created_at: Prisma.FieldRef<"orders", 'DateTime'>
+  readonly customer_email: Prisma.FieldRef<"orders", 'String'>
+  readonly customer_name: Prisma.FieldRef<"orders", 'String'>
+  readonly customer_phone: Prisma.FieldRef<"orders", 'String'>
+  readonly payment_method: Prisma.FieldRef<"orders", 'String'>
+  readonly pickup_point_id: Prisma.FieldRef<"orders", 'String'>
+  readonly pickup_point_name: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_apartment: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_building: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_city: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_country: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_method: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_option_id: Prisma.FieldRef<"orders", 'Int'>
+  readonly shipping_postal_code: Prisma.FieldRef<"orders", 'String'>
+  readonly shipping_price: Prisma.FieldRef<"orders", 'Decimal'>
+  readonly shipping_street: Prisma.FieldRef<"orders", 'String'>
+  readonly store_id: Prisma.FieldRef<"orders", 'String'>
+  readonly store_name: Prisma.FieldRef<"orders", 'String'>
+  readonly subtotal: Prisma.FieldRef<"orders", 'Decimal'>
+  readonly tracking_carrier: Prisma.FieldRef<"orders", 'String'>
+  readonly tracking_number: Prisma.FieldRef<"orders", 'String'>
 }
     
 
@@ -2607,6 +3281,30 @@ export type ordersDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * orders.customer_messages
+ */
+export type orders$customer_messagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the order_customer_messages
+   */
+  select?: Prisma.order_customer_messagesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the order_customer_messages
+   */
+  omit?: Prisma.order_customer_messagesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.order_customer_messagesInclude<ExtArgs> | null
+  where?: Prisma.order_customer_messagesWhereInput
+  orderBy?: Prisma.order_customer_messagesOrderByWithRelationInput | Prisma.order_customer_messagesOrderByWithRelationInput[]
+  cursor?: Prisma.order_customer_messagesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Order_customer_messagesScalarFieldEnum | Prisma.Order_customer_messagesScalarFieldEnum[]
+}
+
+/**
  * orders.order_items
  */
 export type orders$order_itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2631,6 +3329,73 @@ export type orders$order_itemsArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * orders.return_requests
+ */
+export type orders$return_requestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the order_return_requests
+   */
+  select?: Prisma.order_return_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the order_return_requests
+   */
+  omit?: Prisma.order_return_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.order_return_requestsInclude<ExtArgs> | null
+  where?: Prisma.order_return_requestsWhereInput
+  orderBy?: Prisma.order_return_requestsOrderByWithRelationInput | Prisma.order_return_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.order_return_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Order_return_requestsScalarFieldEnum | Prisma.Order_return_requestsScalarFieldEnum[]
+}
+
+/**
+ * orders.status_history
+ */
+export type orders$status_historyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the order_status_history
+   */
+  select?: Prisma.order_status_historySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the order_status_history
+   */
+  omit?: Prisma.order_status_historyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.order_status_historyInclude<ExtArgs> | null
+  where?: Prisma.order_status_historyWhereInput
+  orderBy?: Prisma.order_status_historyOrderByWithRelationInput | Prisma.order_status_historyOrderByWithRelationInput[]
+  cursor?: Prisma.order_status_historyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Order_status_historyScalarFieldEnum | Prisma.Order_status_historyScalarFieldEnum[]
+}
+
+/**
+ * orders.users
+ */
+export type orders$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the users
+   */
+  select?: Prisma.usersSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the users
+   */
+  omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  where?: Prisma.usersWhereInput
+}
+
+/**
  * orders.payments
  */
 export type orders$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2652,25 +3417,6 @@ export type orders$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PaymentsScalarFieldEnum | Prisma.PaymentsScalarFieldEnum[]
-}
-
-/**
- * orders.users
- */
-export type orders$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the users
-   */
-  select?: Prisma.usersSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the users
-   */
-  omit?: Prisma.usersOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.usersInclude<ExtArgs> | null
-  where?: Prisma.usersWhereInput
 }
 
 /**

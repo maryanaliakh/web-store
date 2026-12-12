@@ -39,12 +39,15 @@ export type UsersMinAggregateOutputType = {
   name: string | null
   email: string | null
   password: string | null
-  phone: string | null
   role: string | null
+  created_at: Date | null
   newsletter_consent: boolean | null
+  phone: string | null
   terms_accepted: boolean | null
   terms_accepted_at: Date | null
-  created_at: Date | null
+  is_blocked: boolean | null
+  blocked_at: Date | null
+  blocked_reason: string | null
 }
 
 export type UsersMaxAggregateOutputType = {
@@ -52,12 +55,15 @@ export type UsersMaxAggregateOutputType = {
   name: string | null
   email: string | null
   password: string | null
-  phone: string | null
   role: string | null
+  created_at: Date | null
   newsletter_consent: boolean | null
+  phone: string | null
   terms_accepted: boolean | null
   terms_accepted_at: Date | null
-  created_at: Date | null
+  is_blocked: boolean | null
+  blocked_at: Date | null
+  blocked_reason: string | null
 }
 
 export type UsersCountAggregateOutputType = {
@@ -65,12 +71,15 @@ export type UsersCountAggregateOutputType = {
   name: number
   email: number
   password: number
-  phone: number
   role: number
+  created_at: number
   newsletter_consent: number
+  phone: number
   terms_accepted: number
   terms_accepted_at: number
-  created_at: number
+  is_blocked: number
+  blocked_at: number
+  blocked_reason: number
   _all: number
 }
 
@@ -88,12 +97,15 @@ export type UsersMinAggregateInputType = {
   name?: true
   email?: true
   password?: true
-  phone?: true
   role?: true
+  created_at?: true
   newsletter_consent?: true
+  phone?: true
   terms_accepted?: true
   terms_accepted_at?: true
-  created_at?: true
+  is_blocked?: true
+  blocked_at?: true
+  blocked_reason?: true
 }
 
 export type UsersMaxAggregateInputType = {
@@ -101,12 +113,15 @@ export type UsersMaxAggregateInputType = {
   name?: true
   email?: true
   password?: true
-  phone?: true
   role?: true
+  created_at?: true
   newsletter_consent?: true
+  phone?: true
   terms_accepted?: true
   terms_accepted_at?: true
-  created_at?: true
+  is_blocked?: true
+  blocked_at?: true
+  blocked_reason?: true
 }
 
 export type UsersCountAggregateInputType = {
@@ -114,12 +129,15 @@ export type UsersCountAggregateInputType = {
   name?: true
   email?: true
   password?: true
-  phone?: true
   role?: true
+  created_at?: true
   newsletter_consent?: true
+  phone?: true
   terms_accepted?: true
   terms_accepted_at?: true
-  created_at?: true
+  is_blocked?: true
+  blocked_at?: true
+  blocked_reason?: true
   _all?: true
 }
 
@@ -214,12 +232,15 @@ export type UsersGroupByOutputType = {
   name: string
   email: string
   password: string | null
-  phone: string | null
   role: string | null
+  created_at: Date | null
   newsletter_consent: boolean
+  phone: string | null
   terms_accepted: boolean
   terms_accepted_at: Date | null
-  created_at: Date | null
+  is_blocked: boolean
+  blocked_at: Date | null
+  blocked_reason: string | null
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
   _sum: UsersSumAggregateOutputType | null
@@ -250,17 +271,23 @@ export type usersWhereInput = {
   name?: Prisma.StringFilter<"users"> | string
   email?: Prisma.StringFilter<"users"> | string
   password?: Prisma.StringNullableFilter<"users"> | string | null
-  phone?: Prisma.StringNullableFilter<"users"> | string | null
   role?: Prisma.StringNullableFilter<"users"> | string | null
+  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   newsletter_consent?: Prisma.BoolFilter<"users"> | boolean
+  phone?: Prisma.StringNullableFilter<"users"> | string | null
   terms_accepted?: Prisma.BoolFilter<"users"> | boolean
   terms_accepted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
-  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  is_blocked?: Prisma.BoolFilter<"users"> | boolean
+  blocked_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  blocked_reason?: Prisma.StringNullableFilter<"users"> | string | null
   addresses?: Prisma.AddressesListRelationFilter
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.cartWhereInput> | null
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.Customer_access_eventsListRelationFilter
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.Customer_access_eventsListRelationFilter
   favorites?: Prisma.FavoritesListRelationFilter
   orders?: Prisma.OrdersListRelationFilter
   password_reset_tokens?: Prisma.Password_reset_tokensListRelationFilter
+  admin_staff?: Prisma.XOR<Prisma.Admin_staffNullableScalarRelationFilter, Prisma.admin_staffWhereInput> | null
 }
 
 export type usersOrderByWithRelationInput = {
@@ -268,17 +295,23 @@ export type usersOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   newsletter_consent?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   terms_accepted?: Prisma.SortOrder
   terms_accepted_at?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_blocked?: Prisma.SortOrder
+  blocked_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  blocked_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   addresses?: Prisma.addressesOrderByRelationAggregateInput
   cart?: Prisma.cartOrderByWithRelationInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsOrderByRelationAggregateInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsOrderByRelationAggregateInput
   favorites?: Prisma.favoritesOrderByRelationAggregateInput
   orders?: Prisma.ordersOrderByRelationAggregateInput
   password_reset_tokens?: Prisma.password_reset_tokensOrderByRelationAggregateInput
+  admin_staff?: Prisma.admin_staffOrderByWithRelationInput
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -291,15 +324,21 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"users"> | string
   password?: Prisma.StringNullableFilter<"users"> | string | null
   role?: Prisma.StringNullableFilter<"users"> | string | null
+  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   newsletter_consent?: Prisma.BoolFilter<"users"> | boolean
   terms_accepted?: Prisma.BoolFilter<"users"> | boolean
   terms_accepted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
-  created_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  is_blocked?: Prisma.BoolFilter<"users"> | boolean
+  blocked_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  blocked_reason?: Prisma.StringNullableFilter<"users"> | string | null
   addresses?: Prisma.AddressesListRelationFilter
   cart?: Prisma.XOR<Prisma.CartNullableScalarRelationFilter, Prisma.cartWhereInput> | null
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.Customer_access_eventsListRelationFilter
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.Customer_access_eventsListRelationFilter
   favorites?: Prisma.FavoritesListRelationFilter
   orders?: Prisma.OrdersListRelationFilter
   password_reset_tokens?: Prisma.Password_reset_tokensListRelationFilter
+  admin_staff?: Prisma.XOR<Prisma.Admin_staffNullableScalarRelationFilter, Prisma.admin_staffWhereInput> | null
 }, "id" | "email" | "phone">
 
 export type usersOrderByWithAggregationInput = {
@@ -307,12 +346,15 @@ export type usersOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrderInput | Prisma.SortOrder
-  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   newsletter_consent?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
   terms_accepted?: Prisma.SortOrder
   terms_accepted_at?: Prisma.SortOrderInput | Prisma.SortOrder
-  created_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_blocked?: Prisma.SortOrder
+  blocked_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  blocked_reason?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _avg?: Prisma.usersAvgOrderByAggregateInput
   _max?: Prisma.usersMaxOrderByAggregateInput
@@ -328,29 +370,38 @@ export type usersScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"users"> | string
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   password?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
-  phone?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   role?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
   newsletter_consent?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  phone?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   terms_accepted?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
   terms_accepted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
-  created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  is_blocked?: Prisma.BoolWithAggregatesFilter<"users"> | boolean
+  blocked_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  blocked_reason?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
 }
 
 export type usersCreateInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -358,34 +409,46 @@ export type usersUncheckedCreateInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -393,17 +456,23 @@ export type usersUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -411,24 +480,30 @@ export type usersCreateManyInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
 }
 
 export type usersUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type usersUncheckedUpdateManyInput = {
@@ -436,12 +511,15 @@ export type usersUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UsersScalarRelationFilter = {
@@ -459,12 +537,15 @@ export type usersCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
   newsletter_consent?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   terms_accepted?: Prisma.SortOrder
   terms_accepted_at?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
+  is_blocked?: Prisma.SortOrder
+  blocked_at?: Prisma.SortOrder
+  blocked_reason?: Prisma.SortOrder
 }
 
 export type usersAvgOrderByAggregateInput = {
@@ -476,12 +557,15 @@ export type usersMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
   newsletter_consent?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   terms_accepted?: Prisma.SortOrder
   terms_accepted_at?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
+  is_blocked?: Prisma.SortOrder
+  blocked_at?: Prisma.SortOrder
+  blocked_reason?: Prisma.SortOrder
 }
 
 export type usersMinOrderByAggregateInput = {
@@ -489,12 +573,15 @@ export type usersMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  created_at?: Prisma.SortOrder
   newsletter_consent?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
   terms_accepted?: Prisma.SortOrder
   terms_accepted_at?: Prisma.SortOrder
-  created_at?: Prisma.SortOrder
+  is_blocked?: Prisma.SortOrder
+  blocked_at?: Prisma.SortOrder
+  blocked_reason?: Prisma.SortOrder
 }
 
 export type usersSumOrderByAggregateInput = {
@@ -573,20 +660,70 @@ export type usersUpdateOneRequiredWithoutPassword_reset_tokensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutPassword_reset_tokensInput, Prisma.usersUpdateWithoutPassword_reset_tokensInput>, Prisma.usersUncheckedUpdateWithoutPassword_reset_tokensInput>
 }
 
+export type usersCreateNestedOneWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_admin_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneWithoutCustomer_access_events_customer_access_events_admin_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_admin_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutCustomer_access_events_customer_access_events_admin_idTousersInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+}
+
+export type usersUpdateOneRequiredWithoutCustomer_access_events_customer_access_events_user_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_user_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutCustomer_access_events_customer_access_events_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+}
+
+export type usersCreateNestedOneWithoutAdmin_staffInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutAdmin_staffInput, Prisma.usersUncheckedCreateWithoutAdmin_staffInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutAdmin_staffInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutAdmin_staffNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutAdmin_staffInput, Prisma.usersUncheckedCreateWithoutAdmin_staffInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutAdmin_staffInput
+  upsert?: Prisma.usersUpsertWithoutAdmin_staffInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutAdmin_staffInput, Prisma.usersUpdateWithoutAdmin_staffInput>, Prisma.usersUncheckedUpdateWithoutAdmin_staffInput>
+}
+
 export type usersCreateWithoutCartInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutCartInput = {
@@ -594,16 +731,22 @@ export type usersUncheckedCreateWithoutCartInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutCartInput = {
@@ -626,16 +769,22 @@ export type usersUpdateWithoutCartInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutCartInput = {
@@ -643,32 +792,44 @@ export type usersUncheckedUpdateWithoutCartInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutFavoritesInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutFavoritesInput = {
@@ -676,16 +837,22 @@ export type usersUncheckedCreateWithoutFavoritesInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutFavoritesInput = {
@@ -708,16 +875,22 @@ export type usersUpdateWithoutFavoritesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFavoritesInput = {
@@ -725,32 +898,44 @@ export type usersUncheckedUpdateWithoutFavoritesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutOrdersInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutOrdersInput = {
@@ -758,16 +943,22 @@ export type usersUncheckedCreateWithoutOrdersInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutOrdersInput = {
@@ -790,16 +981,22 @@ export type usersUpdateWithoutOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutOrdersInput = {
@@ -807,32 +1004,44 @@ export type usersUncheckedUpdateWithoutOrdersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutAddressesInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutAddressesInput = {
@@ -840,16 +1049,22 @@ export type usersUncheckedCreateWithoutAddressesInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutAddressesInput = {
@@ -872,16 +1087,22 @@ export type usersUpdateWithoutAddressesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutAddressesInput = {
@@ -889,32 +1110,44 @@ export type usersUncheckedUpdateWithoutAddressesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
   password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
 }
 
 export type usersCreateWithoutPassword_reset_tokensInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
 }
 
 export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
@@ -922,16 +1155,22 @@ export type usersUncheckedCreateWithoutPassword_reset_tokensInput = {
   name: string
   email: string
   password?: string | null
-  phone?: string | null
   role?: string | null
+  created_at?: Date | string | null
   newsletter_consent?: boolean
+  phone?: string | null
   terms_accepted?: boolean
   terms_accepted_at?: Date | string | null
-  created_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
   addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
   cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
   favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
 }
 
 export type usersCreateOrConnectWithoutPassword_reset_tokensInput = {
@@ -954,16 +1193,22 @@ export type usersUpdateWithoutPassword_reset_tokensInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
@@ -971,16 +1216,340 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
   cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
   favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
   orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
+  favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  id?: number
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
+  favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+}
+
+export type usersCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffCreateNestedOneWithoutUsersInput
+}
+
+export type usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  id?: number
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+  admin_staff?: Prisma.admin_staffUncheckedCreateNestedOneWithoutUsersInput
+}
+
+export type usersCreateOrConnectWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+}
+
+export type usersUpsertWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput>
+}
+
+export type usersUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
+  favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_admin_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
+  favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUpsertWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedCreateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput>
+}
+
+export type usersUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUpdateOneWithoutUsersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutCustomer_access_events_customer_access_events_user_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
+  admin_staff?: Prisma.admin_staffUncheckedUpdateOneWithoutUsersNestedInput
+}
+
+export type usersCreateWithoutAdmin_staffInput = {
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
+  favorites?: Prisma.favoritesCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensCreateNestedManyWithoutUserInput
+}
+
+export type usersUncheckedCreateWithoutAdmin_staffInput = {
+  id?: number
+  name: string
+  email: string
+  password?: string | null
+  role?: string | null
+  created_at?: Date | string | null
+  newsletter_consent?: boolean
+  phone?: string | null
+  terms_accepted?: boolean
+  terms_accepted_at?: Date | string | null
+  is_blocked?: boolean
+  blocked_at?: Date | string | null
+  blocked_reason?: string | null
+  addresses?: Prisma.addressesUncheckedCreateNestedManyWithoutUsersInput
+  cart?: Prisma.cartUncheckedCreateNestedOneWithoutUsersInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_admin_idTousersInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedCreateNestedManyWithoutUsers_customer_access_events_user_idTousersInput
+  favorites?: Prisma.favoritesUncheckedCreateNestedManyWithoutUsersInput
+  orders?: Prisma.ordersUncheckedCreateNestedManyWithoutUsersInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type usersCreateOrConnectWithoutAdmin_staffInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutAdmin_staffInput, Prisma.usersUncheckedCreateWithoutAdmin_staffInput>
+}
+
+export type usersUpsertWithoutAdmin_staffInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutAdmin_staffInput, Prisma.usersUncheckedUpdateWithoutAdmin_staffInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutAdmin_staffInput, Prisma.usersUncheckedCreateWithoutAdmin_staffInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutAdmin_staffInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutAdmin_staffInput, Prisma.usersUncheckedUpdateWithoutAdmin_staffInput>
+}
+
+export type usersUpdateWithoutAdmin_staffInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
+  favorites?: Prisma.favoritesUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUpdateManyWithoutUserNestedInput
+}
+
+export type usersUncheckedUpdateWithoutAdmin_staffInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  newsletter_consent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terms_accepted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  terms_accepted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  is_blocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  blocked_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  blocked_reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.addressesUncheckedUpdateManyWithoutUsersNestedInput
+  cart?: Prisma.cartUncheckedUpdateOneWithoutUsersNestedInput
+  customer_access_events_customer_access_events_admin_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_admin_idTousersNestedInput
+  customer_access_events_customer_access_events_user_idTousers?: Prisma.customer_access_eventsUncheckedUpdateManyWithoutUsers_customer_access_events_user_idTousersNestedInput
+  favorites?: Prisma.favoritesUncheckedUpdateManyWithoutUsersNestedInput
+  orders?: Prisma.ordersUncheckedUpdateManyWithoutUsersNestedInput
+  password_reset_tokens?: Prisma.password_reset_tokensUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -990,6 +1559,8 @@ export type usersUncheckedUpdateWithoutPassword_reset_tokensInput = {
 
 export type UsersCountOutputType = {
   addresses: number
+  customer_access_events_customer_access_events_admin_idTousers: number
+  customer_access_events_customer_access_events_user_idTousers: number
   favorites: number
   orders: number
   password_reset_tokens: number
@@ -997,6 +1568,8 @@ export type UsersCountOutputType = {
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | UsersCountOutputTypeCountAddressesArgs
+  customer_access_events_customer_access_events_admin_idTousers?: boolean | UsersCountOutputTypeCountCustomer_access_events_customer_access_events_admin_idTousersArgs
+  customer_access_events_customer_access_events_user_idTousers?: boolean | UsersCountOutputTypeCountCustomer_access_events_customer_access_events_user_idTousersArgs
   favorites?: boolean | UsersCountOutputTypeCountFavoritesArgs
   orders?: boolean | UsersCountOutputTypeCountOrdersArgs
   password_reset_tokens?: boolean | UsersCountOutputTypeCountPassword_reset_tokensArgs
@@ -1017,6 +1590,20 @@ export type UsersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type UsersCountOutputTypeCountAddressesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.addressesWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountCustomer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.customer_access_eventsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountCustomer_access_events_customer_access_events_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.customer_access_eventsWhereInput
 }
 
 /**
@@ -1046,17 +1633,23 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name?: boolean
   email?: boolean
   password?: boolean
-  phone?: boolean
   role?: boolean
+  created_at?: boolean
   newsletter_consent?: boolean
+  phone?: boolean
   terms_accepted?: boolean
   terms_accepted_at?: boolean
-  created_at?: boolean
+  is_blocked?: boolean
+  blocked_at?: boolean
+  blocked_reason?: boolean
   addresses?: boolean | Prisma.users$addressesArgs<ExtArgs>
   cart?: boolean | Prisma.users$cartArgs<ExtArgs>
+  customer_access_events_customer_access_events_admin_idTousers?: boolean | Prisma.users$customer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs>
+  customer_access_events_customer_access_events_user_idTousers?: boolean | Prisma.users$customer_access_events_customer_access_events_user_idTousersArgs<ExtArgs>
   favorites?: boolean | Prisma.users$favoritesArgs<ExtArgs>
   orders?: boolean | Prisma.users$ordersArgs<ExtArgs>
   password_reset_tokens?: boolean | Prisma.users$password_reset_tokensArgs<ExtArgs>
+  admin_staff?: boolean | Prisma.users$admin_staffArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -1065,12 +1658,15 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   email?: boolean
   password?: boolean
-  phone?: boolean
   role?: boolean
+  created_at?: boolean
   newsletter_consent?: boolean
+  phone?: boolean
   terms_accepted?: boolean
   terms_accepted_at?: boolean
-  created_at?: boolean
+  is_blocked?: boolean
+  blocked_at?: boolean
+  blocked_reason?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1078,12 +1674,15 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   email?: boolean
   password?: boolean
-  phone?: boolean
   role?: boolean
+  created_at?: boolean
   newsletter_consent?: boolean
+  phone?: boolean
   terms_accepted?: boolean
   terms_accepted_at?: boolean
-  created_at?: boolean
+  is_blocked?: boolean
+  blocked_at?: boolean
+  blocked_reason?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectScalar = {
@@ -1091,21 +1690,27 @@ export type usersSelectScalar = {
   name?: boolean
   email?: boolean
   password?: boolean
-  phone?: boolean
   role?: boolean
+  created_at?: boolean
   newsletter_consent?: boolean
+  phone?: boolean
   terms_accepted?: boolean
   terms_accepted_at?: boolean
-  created_at?: boolean
+  is_blocked?: boolean
+  blocked_at?: boolean
+  blocked_reason?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "phone" | "role" | "newsletter_consent" | "terms_accepted" | "terms_accepted_at" | "created_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "role" | "created_at" | "newsletter_consent" | "phone" | "terms_accepted" | "terms_accepted_at" | "is_blocked" | "blocked_at" | "blocked_reason", ExtArgs["result"]["users"]>
 export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addresses?: boolean | Prisma.users$addressesArgs<ExtArgs>
   cart?: boolean | Prisma.users$cartArgs<ExtArgs>
+  customer_access_events_customer_access_events_admin_idTousers?: boolean | Prisma.users$customer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs>
+  customer_access_events_customer_access_events_user_idTousers?: boolean | Prisma.users$customer_access_events_customer_access_events_user_idTousersArgs<ExtArgs>
   favorites?: boolean | Prisma.users$favoritesArgs<ExtArgs>
   orders?: boolean | Prisma.users$ordersArgs<ExtArgs>
   password_reset_tokens?: boolean | Prisma.users$password_reset_tokensArgs<ExtArgs>
+  admin_staff?: boolean | Prisma.users$admin_staffArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type usersIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1116,21 +1721,27 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     addresses: Prisma.$addressesPayload<ExtArgs>[]
     cart: Prisma.$cartPayload<ExtArgs> | null
+    customer_access_events_customer_access_events_admin_idTousers: Prisma.$customer_access_eventsPayload<ExtArgs>[]
+    customer_access_events_customer_access_events_user_idTousers: Prisma.$customer_access_eventsPayload<ExtArgs>[]
     favorites: Prisma.$favoritesPayload<ExtArgs>[]
     orders: Prisma.$ordersPayload<ExtArgs>[]
     password_reset_tokens: Prisma.$password_reset_tokensPayload<ExtArgs>[]
+    admin_staff: Prisma.$admin_staffPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     email: string
     password: string | null
-    phone: string | null
     role: string | null
+    created_at: Date | null
     newsletter_consent: boolean
+    phone: string | null
     terms_accepted: boolean
     terms_accepted_at: Date | null
-    created_at: Date | null
+    is_blocked: boolean
+    blocked_at: Date | null
+    blocked_reason: string | null
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -1527,9 +2138,12 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   addresses<T extends Prisma.users$addressesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$addressesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$addressesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cart<T extends Prisma.users$cartArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$cartArgs<ExtArgs>>): Prisma.Prisma__cartClient<runtime.Types.Result.GetResult<Prisma.$cartPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  customer_access_events_customer_access_events_admin_idTousers<T extends Prisma.users$customer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$customer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$customer_access_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  customer_access_events_customer_access_events_user_idTousers<T extends Prisma.users$customer_access_events_customer_access_events_user_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$customer_access_events_customer_access_events_user_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$customer_access_eventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   favorites<T extends Prisma.users$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$favoritesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.users$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ordersPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   password_reset_tokens<T extends Prisma.users$password_reset_tokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$password_reset_tokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$password_reset_tokensPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  admin_staff<T extends Prisma.users$admin_staffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$admin_staffArgs<ExtArgs>>): Prisma.Prisma__admin_staffClient<runtime.Types.Result.GetResult<Prisma.$admin_staffPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1563,12 +2177,15 @@ export interface usersFieldRefs {
   readonly name: Prisma.FieldRef<"users", 'String'>
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly password: Prisma.FieldRef<"users", 'String'>
-  readonly phone: Prisma.FieldRef<"users", 'String'>
   readonly role: Prisma.FieldRef<"users", 'String'>
+  readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
   readonly newsletter_consent: Prisma.FieldRef<"users", 'Boolean'>
+  readonly phone: Prisma.FieldRef<"users", 'String'>
   readonly terms_accepted: Prisma.FieldRef<"users", 'Boolean'>
   readonly terms_accepted_at: Prisma.FieldRef<"users", 'DateTime'>
-  readonly created_at: Prisma.FieldRef<"users", 'DateTime'>
+  readonly is_blocked: Prisma.FieldRef<"users", 'Boolean'>
+  readonly blocked_at: Prisma.FieldRef<"users", 'DateTime'>
+  readonly blocked_reason: Prisma.FieldRef<"users", 'String'>
 }
     
 
@@ -2005,6 +2622,54 @@ export type users$cartArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }
 
 /**
+ * users.customer_access_events_customer_access_events_admin_idTousers
+ */
+export type users$customer_access_events_customer_access_events_admin_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the customer_access_events
+   */
+  select?: Prisma.customer_access_eventsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the customer_access_events
+   */
+  omit?: Prisma.customer_access_eventsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.customer_access_eventsInclude<ExtArgs> | null
+  where?: Prisma.customer_access_eventsWhereInput
+  orderBy?: Prisma.customer_access_eventsOrderByWithRelationInput | Prisma.customer_access_eventsOrderByWithRelationInput[]
+  cursor?: Prisma.customer_access_eventsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Customer_access_eventsScalarFieldEnum | Prisma.Customer_access_eventsScalarFieldEnum[]
+}
+
+/**
+ * users.customer_access_events_customer_access_events_user_idTousers
+ */
+export type users$customer_access_events_customer_access_events_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the customer_access_events
+   */
+  select?: Prisma.customer_access_eventsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the customer_access_events
+   */
+  omit?: Prisma.customer_access_eventsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.customer_access_eventsInclude<ExtArgs> | null
+  where?: Prisma.customer_access_eventsWhereInput
+  orderBy?: Prisma.customer_access_eventsOrderByWithRelationInput | Prisma.customer_access_eventsOrderByWithRelationInput[]
+  cursor?: Prisma.customer_access_eventsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Customer_access_eventsScalarFieldEnum | Prisma.Customer_access_eventsScalarFieldEnum[]
+}
+
+/**
  * users.favorites
  */
 export type users$favoritesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2074,6 +2739,25 @@ export type users$password_reset_tokensArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.Password_reset_tokensScalarFieldEnum | Prisma.Password_reset_tokensScalarFieldEnum[]
+}
+
+/**
+ * users.admin_staff
+ */
+export type users$admin_staffArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the admin_staff
+   */
+  select?: Prisma.admin_staffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the admin_staff
+   */
+  omit?: Prisma.admin_staffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.admin_staffInclude<ExtArgs> | null
+  where?: Prisma.admin_staffWhereInput
 }
 
 /**

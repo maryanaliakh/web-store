@@ -42,6 +42,7 @@ export type Shipping_optionsMinAggregateOutputType = {
   description: string | null
   price: runtime.Decimal | null
   delivery_time: string | null
+  is_active: boolean | null
 }
 
 export type Shipping_optionsMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type Shipping_optionsMaxAggregateOutputType = {
   description: string | null
   price: runtime.Decimal | null
   delivery_time: string | null
+  is_active: boolean | null
 }
 
 export type Shipping_optionsCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type Shipping_optionsCountAggregateOutputType = {
   description: number
   price: number
   delivery_time: number
+  is_active: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type Shipping_optionsMinAggregateInputType = {
   description?: true
   price?: true
   delivery_time?: true
+  is_active?: true
 }
 
 export type Shipping_optionsMaxAggregateInputType = {
@@ -86,6 +90,7 @@ export type Shipping_optionsMaxAggregateInputType = {
   description?: true
   price?: true
   delivery_time?: true
+  is_active?: true
 }
 
 export type Shipping_optionsCountAggregateInputType = {
@@ -94,6 +99,7 @@ export type Shipping_optionsCountAggregateInputType = {
   description?: true
   price?: true
   delivery_time?: true
+  is_active?: true
   _all?: true
 }
 
@@ -189,6 +195,7 @@ export type Shipping_optionsGroupByOutputType = {
   description: string
   price: runtime.Decimal
   delivery_time: string
+  is_active: boolean
   _count: Shipping_optionsCountAggregateOutputType | null
   _avg: Shipping_optionsAvgAggregateOutputType | null
   _sum: Shipping_optionsSumAggregateOutputType | null
@@ -220,6 +227,7 @@ export type shipping_optionsWhereInput = {
   description?: Prisma.StringFilter<"shipping_options"> | string
   price?: Prisma.DecimalFilter<"shipping_options"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFilter<"shipping_options"> | string
+  is_active?: Prisma.BoolFilter<"shipping_options"> | boolean
   orders?: Prisma.OrdersListRelationFilter
 }
 
@@ -229,6 +237,7 @@ export type shipping_optionsOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   delivery_time?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
   orders?: Prisma.ordersOrderByRelationAggregateInput
 }
 
@@ -241,6 +250,7 @@ export type shipping_optionsWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"shipping_options"> | string
   price?: Prisma.DecimalFilter<"shipping_options"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFilter<"shipping_options"> | string
+  is_active?: Prisma.BoolFilter<"shipping_options"> | boolean
   orders?: Prisma.OrdersListRelationFilter
 }, "id">
 
@@ -250,6 +260,7 @@ export type shipping_optionsOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   delivery_time?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
   _count?: Prisma.shipping_optionsCountOrderByAggregateInput
   _avg?: Prisma.shipping_optionsAvgOrderByAggregateInput
   _max?: Prisma.shipping_optionsMaxOrderByAggregateInput
@@ -266,6 +277,7 @@ export type shipping_optionsScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"shipping_options"> | string
   price?: Prisma.DecimalWithAggregatesFilter<"shipping_options"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringWithAggregatesFilter<"shipping_options"> | string
+  is_active?: Prisma.BoolWithAggregatesFilter<"shipping_options"> | boolean
 }
 
 export type shipping_optionsCreateInput = {
@@ -273,6 +285,7 @@ export type shipping_optionsCreateInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time: string
+  is_active?: boolean
   orders?: Prisma.ordersCreateNestedManyWithoutShipping_optionsInput
 }
 
@@ -282,6 +295,7 @@ export type shipping_optionsUncheckedCreateInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time: string
+  is_active?: boolean
   orders?: Prisma.ordersUncheckedCreateNestedManyWithoutShipping_optionsInput
 }
 
@@ -290,6 +304,7 @@ export type shipping_optionsUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orders?: Prisma.ordersUpdateManyWithoutShipping_optionsNestedInput
 }
 
@@ -299,6 +314,7 @@ export type shipping_optionsUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   orders?: Prisma.ordersUncheckedUpdateManyWithoutShipping_optionsNestedInput
 }
 
@@ -308,6 +324,7 @@ export type shipping_optionsCreateManyInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time: string
+  is_active?: boolean
 }
 
 export type shipping_optionsUpdateManyMutationInput = {
@@ -315,6 +332,7 @@ export type shipping_optionsUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type shipping_optionsUncheckedUpdateManyInput = {
@@ -323,6 +341,7 @@ export type shipping_optionsUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type Shipping_optionsScalarRelationFilter = {
@@ -336,6 +355,7 @@ export type shipping_optionsCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   delivery_time?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type shipping_optionsAvgOrderByAggregateInput = {
@@ -349,6 +369,7 @@ export type shipping_optionsMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   delivery_time?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type shipping_optionsMinOrderByAggregateInput = {
@@ -357,6 +378,7 @@ export type shipping_optionsMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   price?: Prisma.SortOrder
   delivery_time?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
 }
 
 export type shipping_optionsSumOrderByAggregateInput = {
@@ -383,6 +405,7 @@ export type shipping_optionsCreateWithoutOrdersInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time: string
+  is_active?: boolean
 }
 
 export type shipping_optionsUncheckedCreateWithoutOrdersInput = {
@@ -391,6 +414,7 @@ export type shipping_optionsUncheckedCreateWithoutOrdersInput = {
   description: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time: string
+  is_active?: boolean
 }
 
 export type shipping_optionsCreateOrConnectWithoutOrdersInput = {
@@ -414,6 +438,7 @@ export type shipping_optionsUpdateWithoutOrdersInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type shipping_optionsUncheckedUpdateWithoutOrdersInput = {
@@ -422,6 +447,7 @@ export type shipping_optionsUncheckedUpdateWithoutOrdersInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   delivery_time?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -461,6 +487,7 @@ export type shipping_optionsSelect<ExtArgs extends runtime.Types.Extensions.Inte
   description?: boolean
   price?: boolean
   delivery_time?: boolean
+  is_active?: boolean
   orders?: boolean | Prisma.shipping_options$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.Shipping_optionsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shipping_options"]>
@@ -471,6 +498,7 @@ export type shipping_optionsSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   description?: boolean
   price?: boolean
   delivery_time?: boolean
+  is_active?: boolean
 }, ExtArgs["result"]["shipping_options"]>
 
 export type shipping_optionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -479,6 +507,7 @@ export type shipping_optionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   description?: boolean
   price?: boolean
   delivery_time?: boolean
+  is_active?: boolean
 }, ExtArgs["result"]["shipping_options"]>
 
 export type shipping_optionsSelectScalar = {
@@ -487,9 +516,10 @@ export type shipping_optionsSelectScalar = {
   description?: boolean
   price?: boolean
   delivery_time?: boolean
+  is_active?: boolean
 }
 
-export type shipping_optionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "delivery_time", ExtArgs["result"]["shipping_options"]>
+export type shipping_optionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "price" | "delivery_time" | "is_active", ExtArgs["result"]["shipping_options"]>
 export type shipping_optionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.shipping_options$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.Shipping_optionsCountOutputTypeDefaultArgs<ExtArgs>
@@ -508,6 +538,7 @@ export type $shipping_optionsPayload<ExtArgs extends runtime.Types.Extensions.In
     description: string
     price: runtime.Decimal
     delivery_time: string
+    is_active: boolean
   }, ExtArgs["result"]["shipping_options"]>
   composites: {}
 }
@@ -937,6 +968,7 @@ export interface shipping_optionsFieldRefs {
   readonly description: Prisma.FieldRef<"shipping_options", 'String'>
   readonly price: Prisma.FieldRef<"shipping_options", 'Decimal'>
   readonly delivery_time: Prisma.FieldRef<"shipping_options", 'String'>
+  readonly is_active: Prisma.FieldRef<"shipping_options", 'Boolean'>
 }
     
 

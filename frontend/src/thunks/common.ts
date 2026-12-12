@@ -1,54 +1,54 @@
 import type { Action, ThunkDispatch } from "@reduxjs/toolkit";
 import { push } from "redux-first-history";
-import type { RootState } from "../store";
+import { updateUrlFilter } from "../common/helpers";
 
+export const modifyUrlThunk = (key: string, value: string | string[]) => {
+  return (dispatch: ThunkDispatch<unknown, void, Action>) => {
+    const search = updateUrlFilter(window.location.search, key, value);
+    const params = new URLSearchParams(search);
 
-export const modifyUrlThunk = (key: string, value: string | string[]) =>
-    async (dispatch: ThunkDispatch<RootState, void, Action>) => {
-        const params = new URL(window.location.href).searchParams;
+    if (key !== "page" && window.location.pathname.includes("/admin/")) {
+      params.delete("page");
+    }
 
-        if (value.length > 0) {
-            if (typeof value === "string") {
-                params.set(key, value);
-            } else {
-                params.delete(key);
-                value.forEach(val => params.append(key, val));
-            }
-        } else {
-            params.delete(key);
-        }
+    dispatch(
+      push({
+        search: params.toString(),
+      })
+    );
+  };
+};
 
-        const filters = params.toString();
+export const clearSearchThunk = () => {
+  return (dispatch: ThunkDispatch<unknown, void, Action>) => {
+    dispatch(
+      push({
+        pathname: window.location.pathname,
+        search: "",
+      })
+    );
+  };
+};
 
-        dispatch(push({
-            search: filters
-        }));
-    };
+export const selectPanelFiltersThunk = (gender: "men" | "women", key?: string, value?: string) => {
+  return (dispatch: ThunkDispatch<unknown, void, Action>) => {
+    const params = new URLSearchParams(window.location.search);
 
-export const clearSearchThunk = () =>
-    async (dispatch: ThunkDispatch<RootState, void, Action>, getState: () => RootState) => {
-        const pathname = getState().router.location.pathname;
+    ["q", "category", "subcategory", "collection", "discount"].forEach((param) => {
+      params.delete(param);
+    });
 
-        dispatch(push({
-            pathname,
-            search: ""
-        }));
-    };
+    params.set("gender", gender);
 
-export const selectPanelFiltersThunk = (gender: "men" | "women", key?: string, value?: string) =>
-    async (dispatch: ThunkDispatch<RootState, void, Action>) => {
-        const params = new URL(window.location.href).searchParams;
+    if (key && value) {
+      params.set(key, value);
+    }
 
-        ["q", "category", "subcategory", "collection", "discount"].forEach(key => params.delete(key));
-
-        params.set("gender", gender);
-
-        if (key && value) {
-            params.set(key, value);
-        }
-
-        dispatch(push({
-            pathname: "/products",
-            search: params.toString()
-        }));
-    };
+    dispatch(
+      push({
+        pathname: "/products",
+        search: params.toString(),
+      })
+    );
+  };
+};

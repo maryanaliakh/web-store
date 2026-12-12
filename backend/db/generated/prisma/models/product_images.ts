@@ -29,11 +29,13 @@ export type AggregateProduct_images = {
 export type Product_imagesAvgAggregateOutputType = {
   id: number | null
   product_id: number | null
+  sort_order: number | null
 }
 
 export type Product_imagesSumAggregateOutputType = {
   id: number | null
   product_id: number | null
+  sort_order: number | null
 }
 
 export type Product_imagesMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type Product_imagesMinAggregateOutputType = {
   product_id: number | null
   color: string | null
   image_url: string | null
+  sort_order: number | null
 }
 
 export type Product_imagesMaxAggregateOutputType = {
@@ -48,6 +51,7 @@ export type Product_imagesMaxAggregateOutputType = {
   product_id: number | null
   color: string | null
   image_url: string | null
+  sort_order: number | null
 }
 
 export type Product_imagesCountAggregateOutputType = {
@@ -55,6 +59,7 @@ export type Product_imagesCountAggregateOutputType = {
   product_id: number
   color: number
   image_url: number
+  sort_order: number
   _all: number
 }
 
@@ -62,11 +67,13 @@ export type Product_imagesCountAggregateOutputType = {
 export type Product_imagesAvgAggregateInputType = {
   id?: true
   product_id?: true
+  sort_order?: true
 }
 
 export type Product_imagesSumAggregateInputType = {
   id?: true
   product_id?: true
+  sort_order?: true
 }
 
 export type Product_imagesMinAggregateInputType = {
@@ -74,6 +81,7 @@ export type Product_imagesMinAggregateInputType = {
   product_id?: true
   color?: true
   image_url?: true
+  sort_order?: true
 }
 
 export type Product_imagesMaxAggregateInputType = {
@@ -81,6 +89,7 @@ export type Product_imagesMaxAggregateInputType = {
   product_id?: true
   color?: true
   image_url?: true
+  sort_order?: true
 }
 
 export type Product_imagesCountAggregateInputType = {
@@ -88,6 +97,7 @@ export type Product_imagesCountAggregateInputType = {
   product_id?: true
   color?: true
   image_url?: true
+  sort_order?: true
   _all?: true
 }
 
@@ -182,6 +192,7 @@ export type Product_imagesGroupByOutputType = {
   product_id: number
   color: string | null
   image_url: string
+  sort_order: number
   _count: Product_imagesCountAggregateOutputType | null
   _avg: Product_imagesAvgAggregateOutputType | null
   _sum: Product_imagesSumAggregateOutputType | null
@@ -212,6 +223,7 @@ export type product_imagesWhereInput = {
   product_id?: Prisma.IntFilter<"product_images"> | number
   color?: Prisma.StringNullableFilter<"product_images"> | string | null
   image_url?: Prisma.StringFilter<"product_images"> | string
+  sort_order?: Prisma.IntFilter<"product_images"> | number
   products?: Prisma.XOR<Prisma.ProductsScalarRelationFilter, Prisma.productsWhereInput>
 }
 
@@ -220,6 +232,7 @@ export type product_imagesOrderByWithRelationInput = {
   product_id?: Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   image_url?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   products?: Prisma.productsOrderByWithRelationInput
 }
 
@@ -231,6 +244,7 @@ export type product_imagesWhereUniqueInput = Prisma.AtLeast<{
   product_id?: Prisma.IntFilter<"product_images"> | number
   color?: Prisma.StringNullableFilter<"product_images"> | string | null
   image_url?: Prisma.StringFilter<"product_images"> | string
+  sort_order?: Prisma.IntFilter<"product_images"> | number
   products?: Prisma.XOR<Prisma.ProductsScalarRelationFilter, Prisma.productsWhereInput>
 }, "id">
 
@@ -239,6 +253,7 @@ export type product_imagesOrderByWithAggregationInput = {
   product_id?: Prisma.SortOrder
   color?: Prisma.SortOrderInput | Prisma.SortOrder
   image_url?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   _count?: Prisma.product_imagesCountOrderByAggregateInput
   _avg?: Prisma.product_imagesAvgOrderByAggregateInput
   _max?: Prisma.product_imagesMaxOrderByAggregateInput
@@ -254,11 +269,13 @@ export type product_imagesScalarWhereWithAggregatesInput = {
   product_id?: Prisma.IntWithAggregatesFilter<"product_images"> | number
   color?: Prisma.StringNullableWithAggregatesFilter<"product_images"> | string | null
   image_url?: Prisma.StringWithAggregatesFilter<"product_images"> | string
+  sort_order?: Prisma.IntWithAggregatesFilter<"product_images"> | number
 }
 
 export type product_imagesCreateInput = {
   color?: string | null
   image_url: string
+  sort_order?: number
   products: Prisma.productsCreateNestedOneWithoutProduct_imagesInput
 }
 
@@ -267,11 +284,13 @@ export type product_imagesUncheckedCreateInput = {
   product_id: number
   color?: string | null
   image_url: string
+  sort_order?: number
 }
 
 export type product_imagesUpdateInput = {
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUpdateOneRequiredWithoutProduct_imagesNestedInput
 }
 
@@ -280,6 +299,7 @@ export type product_imagesUncheckedUpdateInput = {
   product_id?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type product_imagesCreateManyInput = {
@@ -287,11 +307,13 @@ export type product_imagesCreateManyInput = {
   product_id: number
   color?: string | null
   image_url: string
+  sort_order?: number
 }
 
 export type product_imagesUpdateManyMutationInput = {
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type product_imagesUncheckedUpdateManyInput = {
@@ -299,6 +321,7 @@ export type product_imagesUncheckedUpdateManyInput = {
   product_id?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type product_imagesCountOrderByAggregateInput = {
@@ -306,11 +329,13 @@ export type product_imagesCountOrderByAggregateInput = {
   product_id?: Prisma.SortOrder
   color?: Prisma.SortOrder
   image_url?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type product_imagesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   product_id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type product_imagesMaxOrderByAggregateInput = {
@@ -318,6 +343,7 @@ export type product_imagesMaxOrderByAggregateInput = {
   product_id?: Prisma.SortOrder
   color?: Prisma.SortOrder
   image_url?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type product_imagesMinOrderByAggregateInput = {
@@ -325,11 +351,13 @@ export type product_imagesMinOrderByAggregateInput = {
   product_id?: Prisma.SortOrder
   color?: Prisma.SortOrder
   image_url?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type product_imagesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   product_id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type Product_imagesListRelationFilter = {
@@ -387,12 +415,14 @@ export type product_imagesUncheckedUpdateManyWithoutProductsNestedInput = {
 export type product_imagesCreateWithoutProductsInput = {
   color?: string | null
   image_url: string
+  sort_order?: number
 }
 
 export type product_imagesUncheckedCreateWithoutProductsInput = {
   id?: number
   color?: string | null
   image_url: string
+  sort_order?: number
 }
 
 export type product_imagesCreateOrConnectWithoutProductsInput = {
@@ -429,29 +459,34 @@ export type product_imagesScalarWhereInput = {
   product_id?: Prisma.IntFilter<"product_images"> | number
   color?: Prisma.StringNullableFilter<"product_images"> | string | null
   image_url?: Prisma.StringFilter<"product_images"> | string
+  sort_order?: Prisma.IntFilter<"product_images"> | number
 }
 
 export type product_imagesCreateManyProductsInput = {
   id?: number
   color?: string | null
   image_url: string
+  sort_order?: number
 }
 
 export type product_imagesUpdateWithoutProductsInput = {
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type product_imagesUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type product_imagesUncheckedUpdateManyWithoutProductsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_url?: Prisma.StringFieldUpdateOperationsInput | string
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -461,6 +496,7 @@ export type product_imagesSelect<ExtArgs extends runtime.Types.Extensions.Intern
   product_id?: boolean
   color?: boolean
   image_url?: boolean
+  sort_order?: boolean
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product_images"]>
 
@@ -469,6 +505,7 @@ export type product_imagesSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   product_id?: boolean
   color?: boolean
   image_url?: boolean
+  sort_order?: boolean
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product_images"]>
 
@@ -477,6 +514,7 @@ export type product_imagesSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   product_id?: boolean
   color?: boolean
   image_url?: boolean
+  sort_order?: boolean
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product_images"]>
 
@@ -485,9 +523,10 @@ export type product_imagesSelectScalar = {
   product_id?: boolean
   color?: boolean
   image_url?: boolean
+  sort_order?: boolean
 }
 
-export type product_imagesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "product_id" | "color" | "image_url", ExtArgs["result"]["product_images"]>
+export type product_imagesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "product_id" | "color" | "image_url" | "sort_order", ExtArgs["result"]["product_images"]>
 export type product_imagesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.productsDefaultArgs<ExtArgs>
 }
@@ -508,6 +547,7 @@ export type $product_imagesPayload<ExtArgs extends runtime.Types.Extensions.Inte
     product_id: number
     color: string | null
     image_url: string
+    sort_order: number
   }, ExtArgs["result"]["product_images"]>
   composites: {}
 }
@@ -936,6 +976,7 @@ export interface product_imagesFieldRefs {
   readonly product_id: Prisma.FieldRef<"product_images", 'Int'>
   readonly color: Prisma.FieldRef<"product_images", 'String'>
   readonly image_url: Prisma.FieldRef<"product_images", 'String'>
+  readonly sort_order: Prisma.FieldRef<"product_images", 'Int'>
 }
     
 

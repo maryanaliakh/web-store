@@ -2,3 +2,22 @@
 node_modules/
 .env
 dist/
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build files
+node_modules/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# Backups and logs
+*.bak
+*.dump
+*.log
+*.sql.gz
+.*-backup-*/

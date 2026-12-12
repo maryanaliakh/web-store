@@ -71,7 +71,17 @@ export const ModelName = {
   payment_methods: 'payment_methods',
   users: 'users',
   addresses: 'addresses',
-  password_reset_tokens: 'password_reset_tokens'
+  password_reset_tokens: 'password_reset_tokens',
+  order_status_history: 'order_status_history',
+  order_return_requests: 'order_return_requests',
+  order_customer_messages: 'order_customer_messages',
+  customer_access_events: 'customer_access_events',
+  store_settings: 'store_settings',
+  inventory_history: 'inventory_history',
+  admin_staff: 'admin_staff',
+  admin_audit: 'admin_audit',
+  shop_content: 'shop_content',
+  shop_notification_settings: 'shop_notification_settings'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -95,7 +105,9 @@ export const CollectionsScalarFieldEnum = {
   name: 'name',
   image_1: 'image_1',
   image_2: 'image_2',
-  image_3: 'image_3'
+  image_3: 'image_3',
+  is_active: 'is_active',
+  sort_order: 'sort_order'
 } as const
 
 export type CollectionsScalarFieldEnum = (typeof CollectionsScalarFieldEnum)[keyof typeof CollectionsScalarFieldEnum]
@@ -133,7 +145,9 @@ export type Cart_itemsScalarFieldEnum = (typeof Cart_itemsScalarFieldEnum)[keyof
 export const CategoriesScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  image: 'image'
+  image: 'image',
+  is_active: 'is_active',
+  sort_order: 'sort_order'
 } as const
 
 export type CategoriesScalarFieldEnum = (typeof CategoriesScalarFieldEnum)[keyof typeof CategoriesScalarFieldEnum]
@@ -142,7 +156,10 @@ export type CategoriesScalarFieldEnum = (typeof CategoriesScalarFieldEnum)[keyof
 export const SubcategoriesScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  category_id: 'category_id'
+  category_id: 'category_id',
+  image: 'image',
+  is_active: 'is_active',
+  sort_order: 'sort_order'
 } as const
 
 export type SubcategoriesScalarFieldEnum = (typeof SubcategoriesScalarFieldEnum)[keyof typeof SubcategoriesScalarFieldEnum]
@@ -170,11 +187,11 @@ export const Order_itemsScalarFieldEnum = {
   id: 'id',
   order_id: 'order_id',
   variant_id: 'variant_id',
-  product_name: 'product_name',
-  size: 'size',
-  color: 'color',
   quantity: 'quantity',
-  price: 'price'
+  price: 'price',
+  color: 'color',
+  product_name: 'product_name',
+  size: 'size'
 } as const
 
 export type Order_itemsScalarFieldEnum = (typeof Order_itemsScalarFieldEnum)[keyof typeof Order_itemsScalarFieldEnum]
@@ -184,26 +201,28 @@ export const OrdersScalarFieldEnum = {
   id: 'id',
   user_id: 'user_id',
   status: 'status',
-  customer_name: 'customer_name',
+  total: 'total',
+  created_at: 'created_at',
   customer_email: 'customer_email',
+  customer_name: 'customer_name',
   customer_phone: 'customer_phone',
-  shipping_option_id: 'shipping_option_id',
-  shipping_method: 'shipping_method',
-  shipping_country: 'shipping_country',
-  shipping_city: 'shipping_city',
-  shipping_postal_code: 'shipping_postal_code',
-  shipping_street: 'shipping_street',
-  shipping_building: 'shipping_building',
-  shipping_apartment: 'shipping_apartment',
-  shipping_price: 'shipping_price',
+  payment_method: 'payment_method',
   pickup_point_id: 'pickup_point_id',
   pickup_point_name: 'pickup_point_name',
+  shipping_apartment: 'shipping_apartment',
+  shipping_building: 'shipping_building',
+  shipping_city: 'shipping_city',
+  shipping_country: 'shipping_country',
+  shipping_method: 'shipping_method',
+  shipping_option_id: 'shipping_option_id',
+  shipping_postal_code: 'shipping_postal_code',
+  shipping_price: 'shipping_price',
+  shipping_street: 'shipping_street',
   store_id: 'store_id',
   store_name: 'store_name',
-  payment_method: 'payment_method',
   subtotal: 'subtotal',
-  total: 'total',
-  created_at: 'created_at'
+  tracking_carrier: 'tracking_carrier',
+  tracking_number: 'tracking_number'
 } as const
 
 export type OrdersScalarFieldEnum = (typeof OrdersScalarFieldEnum)[keyof typeof OrdersScalarFieldEnum]
@@ -225,7 +244,8 @@ export const Product_imagesScalarFieldEnum = {
   id: 'id',
   product_id: 'product_id',
   color: 'color',
-  image_url: 'image_url'
+  image_url: 'image_url',
+  sort_order: 'sort_order'
 } as const
 
 export type Product_imagesScalarFieldEnum = (typeof Product_imagesScalarFieldEnum)[keyof typeof Product_imagesScalarFieldEnum]
@@ -255,7 +275,8 @@ export const ProductsScalarFieldEnum = {
   origin: 'origin',
   subcategory_id: 'subcategory_id',
   collection_id: 'collection_id',
-  discount_id: 'discount_id'
+  discount_id: 'discount_id',
+  status: 'status'
 } as const
 
 export type ProductsScalarFieldEnum = (typeof ProductsScalarFieldEnum)[keyof typeof ProductsScalarFieldEnum]
@@ -285,7 +306,8 @@ export const Shipping_optionsScalarFieldEnum = {
   name: 'name',
   description: 'description',
   price: 'price',
-  delivery_time: 'delivery_time'
+  delivery_time: 'delivery_time',
+  is_active: 'is_active'
 } as const
 
 export type Shipping_optionsScalarFieldEnum = (typeof Shipping_optionsScalarFieldEnum)[keyof typeof Shipping_optionsScalarFieldEnum]
@@ -307,12 +329,15 @@ export const UsersScalarFieldEnum = {
   name: 'name',
   email: 'email',
   password: 'password',
-  phone: 'phone',
   role: 'role',
+  created_at: 'created_at',
   newsletter_consent: 'newsletter_consent',
+  phone: 'phone',
   terms_accepted: 'terms_accepted',
   terms_accepted_at: 'terms_accepted_at',
-  created_at: 'created_at'
+  is_blocked: 'is_blocked',
+  blocked_at: 'blocked_at',
+  blocked_reason: 'blocked_reason'
 } as const
 
 export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
@@ -345,6 +370,132 @@ export const Password_reset_tokensScalarFieldEnum = {
 } as const
 
 export type Password_reset_tokensScalarFieldEnum = (typeof Password_reset_tokensScalarFieldEnum)[keyof typeof Password_reset_tokensScalarFieldEnum]
+
+
+export const Order_status_historyScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  from_status: 'from_status',
+  to_status: 'to_status',
+  note: 'note',
+  admin_id: 'admin_id',
+  created_at: 'created_at'
+} as const
+
+export type Order_status_historyScalarFieldEnum = (typeof Order_status_historyScalarFieldEnum)[keyof typeof Order_status_historyScalarFieldEnum]
+
+
+export const Order_return_requestsScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  reason: 'reason',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type Order_return_requestsScalarFieldEnum = (typeof Order_return_requestsScalarFieldEnum)[keyof typeof Order_return_requestsScalarFieldEnum]
+
+
+export const Order_customer_messagesScalarFieldEnum = {
+  id: 'id',
+  order_id: 'order_id',
+  admin_id: 'admin_id',
+  subject: 'subject',
+  message: 'message',
+  created_at: 'created_at'
+} as const
+
+export type Order_customer_messagesScalarFieldEnum = (typeof Order_customer_messagesScalarFieldEnum)[keyof typeof Order_customer_messagesScalarFieldEnum]
+
+
+export const Customer_access_eventsScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  admin_id: 'admin_id',
+  action: 'action',
+  reason: 'reason',
+  created_at: 'created_at'
+} as const
+
+export type Customer_access_eventsScalarFieldEnum = (typeof Customer_access_eventsScalarFieldEnum)[keyof typeof Customer_access_eventsScalarFieldEnum]
+
+
+export const Store_settingsScalarFieldEnum = {
+  id: 'id',
+  store_name: 'store_name',
+  support_email: 'support_email',
+  support_phone: 'support_phone',
+  currency: 'currency',
+  timezone: 'timezone',
+  announcement: 'announcement',
+  maintenance_mode: 'maintenance_mode',
+  updated_at: 'updated_at'
+} as const
+
+export type Store_settingsScalarFieldEnum = (typeof Store_settingsScalarFieldEnum)[keyof typeof Store_settingsScalarFieldEnum]
+
+
+export const Inventory_historyScalarFieldEnum = {
+  id: 'id',
+  variant_id: 'variant_id',
+  product_id: 'product_id',
+  size: 'size',
+  color: 'color',
+  before_stock: 'before_stock',
+  after_stock: 'after_stock',
+  reason: 'reason',
+  admin_id: 'admin_id',
+  created_at: 'created_at'
+} as const
+
+export type Inventory_historyScalarFieldEnum = (typeof Inventory_historyScalarFieldEnum)[keyof typeof Inventory_historyScalarFieldEnum]
+
+
+export const Admin_staffScalarFieldEnum = {
+  user_id: 'user_id',
+  permission: 'permission',
+  enabled: 'enabled'
+} as const
+
+export type Admin_staffScalarFieldEnum = (typeof Admin_staffScalarFieldEnum)[keyof typeof Admin_staffScalarFieldEnum]
+
+
+export const Admin_auditScalarFieldEnum = {
+  id: 'id',
+  admin_id: 'admin_id',
+  method: 'method',
+  path: 'path',
+  status: 'status',
+  created_at: 'created_at'
+} as const
+
+export type Admin_auditScalarFieldEnum = (typeof Admin_auditScalarFieldEnum)[keyof typeof Admin_auditScalarFieldEnum]
+
+
+export const Shop_contentScalarFieldEnum = {
+  id: 'id',
+  kind: 'kind',
+  slug: 'slug',
+  title: 'title',
+  body: 'body',
+  image_url: 'image_url',
+  link_url: 'link_url',
+  enabled: 'enabled',
+  sort_order: 'sort_order',
+  seo_title: 'seo_title',
+  seo_description: 'seo_description'
+} as const
+
+export type Shop_contentScalarFieldEnum = (typeof Shop_contentScalarFieldEnum)[keyof typeof Shop_contentScalarFieldEnum]
+
+
+export const Shop_notification_settingsScalarFieldEnum = {
+  id: 'id',
+  order_confirmation: 'order_confirmation',
+  status_notification: 'status_notification'
+} as const
+
+export type Shop_notification_settingsScalarFieldEnum = (typeof Shop_notification_settingsScalarFieldEnum)[keyof typeof Shop_notification_settingsScalarFieldEnum]
 
 
 export const SortOrder = {

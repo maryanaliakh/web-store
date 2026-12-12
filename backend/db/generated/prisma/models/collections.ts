@@ -28,10 +28,12 @@ export type AggregateCollections = {
 
 export type CollectionsAvgAggregateOutputType = {
   id: number | null
+  sort_order: number | null
 }
 
 export type CollectionsSumAggregateOutputType = {
   id: number | null
+  sort_order: number | null
 }
 
 export type CollectionsMinAggregateOutputType = {
@@ -40,6 +42,8 @@ export type CollectionsMinAggregateOutputType = {
   image_1: string | null
   image_2: string | null
   image_3: string | null
+  is_active: boolean | null
+  sort_order: number | null
 }
 
 export type CollectionsMaxAggregateOutputType = {
@@ -48,6 +52,8 @@ export type CollectionsMaxAggregateOutputType = {
   image_1: string | null
   image_2: string | null
   image_3: string | null
+  is_active: boolean | null
+  sort_order: number | null
 }
 
 export type CollectionsCountAggregateOutputType = {
@@ -56,16 +62,20 @@ export type CollectionsCountAggregateOutputType = {
   image_1: number
   image_2: number
   image_3: number
+  is_active: number
+  sort_order: number
   _all: number
 }
 
 
 export type CollectionsAvgAggregateInputType = {
   id?: true
+  sort_order?: true
 }
 
 export type CollectionsSumAggregateInputType = {
   id?: true
+  sort_order?: true
 }
 
 export type CollectionsMinAggregateInputType = {
@@ -74,6 +84,8 @@ export type CollectionsMinAggregateInputType = {
   image_1?: true
   image_2?: true
   image_3?: true
+  is_active?: true
+  sort_order?: true
 }
 
 export type CollectionsMaxAggregateInputType = {
@@ -82,6 +94,8 @@ export type CollectionsMaxAggregateInputType = {
   image_1?: true
   image_2?: true
   image_3?: true
+  is_active?: true
+  sort_order?: true
 }
 
 export type CollectionsCountAggregateInputType = {
@@ -90,6 +104,8 @@ export type CollectionsCountAggregateInputType = {
   image_1?: true
   image_2?: true
   image_3?: true
+  is_active?: true
+  sort_order?: true
   _all?: true
 }
 
@@ -185,6 +201,8 @@ export type CollectionsGroupByOutputType = {
   image_1: string | null
   image_2: string | null
   image_3: string | null
+  is_active: boolean
+  sort_order: number
   _count: CollectionsCountAggregateOutputType | null
   _avg: CollectionsAvgAggregateOutputType | null
   _sum: CollectionsSumAggregateOutputType | null
@@ -216,6 +234,8 @@ export type collectionsWhereInput = {
   image_1?: Prisma.StringNullableFilter<"collections"> | string | null
   image_2?: Prisma.StringNullableFilter<"collections"> | string | null
   image_3?: Prisma.StringNullableFilter<"collections"> | string | null
+  is_active?: Prisma.BoolFilter<"collections"> | boolean
+  sort_order?: Prisma.IntFilter<"collections"> | number
   products?: Prisma.ProductsListRelationFilter
 }
 
@@ -225,6 +245,8 @@ export type collectionsOrderByWithRelationInput = {
   image_1?: Prisma.SortOrderInput | Prisma.SortOrder
   image_2?: Prisma.SortOrderInput | Prisma.SortOrder
   image_3?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   products?: Prisma.productsOrderByRelationAggregateInput
 }
 
@@ -237,6 +259,8 @@ export type collectionsWhereUniqueInput = Prisma.AtLeast<{
   image_1?: Prisma.StringNullableFilter<"collections"> | string | null
   image_2?: Prisma.StringNullableFilter<"collections"> | string | null
   image_3?: Prisma.StringNullableFilter<"collections"> | string | null
+  is_active?: Prisma.BoolFilter<"collections"> | boolean
+  sort_order?: Prisma.IntFilter<"collections"> | number
   products?: Prisma.ProductsListRelationFilter
 }, "id">
 
@@ -246,6 +270,8 @@ export type collectionsOrderByWithAggregationInput = {
   image_1?: Prisma.SortOrderInput | Prisma.SortOrder
   image_2?: Prisma.SortOrderInput | Prisma.SortOrder
   image_3?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   _count?: Prisma.collectionsCountOrderByAggregateInput
   _avg?: Prisma.collectionsAvgOrderByAggregateInput
   _max?: Prisma.collectionsMaxOrderByAggregateInput
@@ -262,6 +288,8 @@ export type collectionsScalarWhereWithAggregatesInput = {
   image_1?: Prisma.StringNullableWithAggregatesFilter<"collections"> | string | null
   image_2?: Prisma.StringNullableWithAggregatesFilter<"collections"> | string | null
   image_3?: Prisma.StringNullableWithAggregatesFilter<"collections"> | string | null
+  is_active?: Prisma.BoolWithAggregatesFilter<"collections"> | boolean
+  sort_order?: Prisma.IntWithAggregatesFilter<"collections"> | number
 }
 
 export type collectionsCreateInput = {
@@ -269,6 +297,8 @@ export type collectionsCreateInput = {
   image_1?: string | null
   image_2?: string | null
   image_3?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsCreateNestedManyWithoutCollectionsInput
 }
 
@@ -278,6 +308,8 @@ export type collectionsUncheckedCreateInput = {
   image_1?: string | null
   image_2?: string | null
   image_3?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsUncheckedCreateNestedManyWithoutCollectionsInput
 }
 
@@ -286,6 +318,8 @@ export type collectionsUpdateInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUpdateManyWithoutCollectionsNestedInput
 }
 
@@ -295,6 +329,8 @@ export type collectionsUncheckedUpdateInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUncheckedUpdateManyWithoutCollectionsNestedInput
 }
 
@@ -304,6 +340,8 @@ export type collectionsCreateManyInput = {
   image_1?: string | null
   image_2?: string | null
   image_3?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type collectionsUpdateManyMutationInput = {
@@ -311,6 +349,8 @@ export type collectionsUpdateManyMutationInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type collectionsUncheckedUpdateManyInput = {
@@ -319,6 +359,8 @@ export type collectionsUncheckedUpdateManyInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type collectionsCountOrderByAggregateInput = {
@@ -327,10 +369,13 @@ export type collectionsCountOrderByAggregateInput = {
   image_1?: Prisma.SortOrder
   image_2?: Prisma.SortOrder
   image_3?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type collectionsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type collectionsMaxOrderByAggregateInput = {
@@ -339,6 +384,8 @@ export type collectionsMaxOrderByAggregateInput = {
   image_1?: Prisma.SortOrder
   image_2?: Prisma.SortOrder
   image_3?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type collectionsMinOrderByAggregateInput = {
@@ -347,10 +394,13 @@ export type collectionsMinOrderByAggregateInput = {
   image_1?: Prisma.SortOrder
   image_2?: Prisma.SortOrder
   image_3?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type collectionsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type CollectionsNullableScalarRelationFilter = {
@@ -364,6 +414,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -395,6 +449,8 @@ export type collectionsCreateWithoutProductsInput = {
   image_1?: string | null
   image_2?: string | null
   image_3?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type collectionsUncheckedCreateWithoutProductsInput = {
@@ -403,6 +459,8 @@ export type collectionsUncheckedCreateWithoutProductsInput = {
   image_1?: string | null
   image_2?: string | null
   image_3?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type collectionsCreateOrConnectWithoutProductsInput = {
@@ -426,6 +484,8 @@ export type collectionsUpdateWithoutProductsInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type collectionsUncheckedUpdateWithoutProductsInput = {
@@ -434,6 +494,8 @@ export type collectionsUncheckedUpdateWithoutProductsInput = {
   image_1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image_3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -473,6 +535,8 @@ export type collectionsSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   image_1?: boolean
   image_2?: boolean
   image_3?: boolean
+  is_active?: boolean
+  sort_order?: boolean
   products?: boolean | Prisma.collections$productsArgs<ExtArgs>
   _count?: boolean | Prisma.CollectionsCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["collections"]>
@@ -483,6 +547,8 @@ export type collectionsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   image_1?: boolean
   image_2?: boolean
   image_3?: boolean
+  is_active?: boolean
+  sort_order?: boolean
 }, ExtArgs["result"]["collections"]>
 
 export type collectionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -491,6 +557,8 @@ export type collectionsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   image_1?: boolean
   image_2?: boolean
   image_3?: boolean
+  is_active?: boolean
+  sort_order?: boolean
 }, ExtArgs["result"]["collections"]>
 
 export type collectionsSelectScalar = {
@@ -499,9 +567,11 @@ export type collectionsSelectScalar = {
   image_1?: boolean
   image_2?: boolean
   image_3?: boolean
+  is_active?: boolean
+  sort_order?: boolean
 }
 
-export type collectionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "image_1" | "image_2" | "image_3", ExtArgs["result"]["collections"]>
+export type collectionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "image_1" | "image_2" | "image_3" | "is_active" | "sort_order", ExtArgs["result"]["collections"]>
 export type collectionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.collections$productsArgs<ExtArgs>
   _count?: boolean | Prisma.CollectionsCountOutputTypeDefaultArgs<ExtArgs>
@@ -520,6 +590,8 @@ export type $collectionsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     image_1: string | null
     image_2: string | null
     image_3: string | null
+    is_active: boolean
+    sort_order: number
   }, ExtArgs["result"]["collections"]>
   composites: {}
 }
@@ -949,6 +1021,8 @@ export interface collectionsFieldRefs {
   readonly image_1: Prisma.FieldRef<"collections", 'String'>
   readonly image_2: Prisma.FieldRef<"collections", 'String'>
   readonly image_3: Prisma.FieldRef<"collections", 'String'>
+  readonly is_active: Prisma.FieldRef<"collections", 'Boolean'>
+  readonly sort_order: Prisma.FieldRef<"collections", 'Int'>
 }
     
 

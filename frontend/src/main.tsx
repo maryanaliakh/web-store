@@ -1,15 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
+import App from "./App";
+
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import { PanelProvider } from "./components/context/panel/PanelProvider.tsx";
+
+import { PanelProvider } from "./panels/client/components/context/panel/PanelProvider";
 
 createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-        <PanelProvider>
-            <App />
-        </PanelProvider>
-    </StrictMode>
+  <StrictMode>
+    <PanelProvider>
+      <App />
+    </PanelProvider>
+  </StrictMode>
 );

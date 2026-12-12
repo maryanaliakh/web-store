@@ -29,29 +29,40 @@ export type AggregateSubcategories = {
 export type SubcategoriesAvgAggregateOutputType = {
   id: number | null
   category_id: number | null
+  sort_order: number | null
 }
 
 export type SubcategoriesSumAggregateOutputType = {
   id: number | null
   category_id: number | null
+  sort_order: number | null
 }
 
 export type SubcategoriesMinAggregateOutputType = {
   id: number | null
   name: string | null
   category_id: number | null
+  image: string | null
+  is_active: boolean | null
+  sort_order: number | null
 }
 
 export type SubcategoriesMaxAggregateOutputType = {
   id: number | null
   name: string | null
   category_id: number | null
+  image: string | null
+  is_active: boolean | null
+  sort_order: number | null
 }
 
 export type SubcategoriesCountAggregateOutputType = {
   id: number
   name: number
   category_id: number
+  image: number
+  is_active: number
+  sort_order: number
   _all: number
 }
 
@@ -59,29 +70,40 @@ export type SubcategoriesCountAggregateOutputType = {
 export type SubcategoriesAvgAggregateInputType = {
   id?: true
   category_id?: true
+  sort_order?: true
 }
 
 export type SubcategoriesSumAggregateInputType = {
   id?: true
   category_id?: true
+  sort_order?: true
 }
 
 export type SubcategoriesMinAggregateInputType = {
   id?: true
   name?: true
   category_id?: true
+  image?: true
+  is_active?: true
+  sort_order?: true
 }
 
 export type SubcategoriesMaxAggregateInputType = {
   id?: true
   name?: true
   category_id?: true
+  image?: true
+  is_active?: true
+  sort_order?: true
 }
 
 export type SubcategoriesCountAggregateInputType = {
   id?: true
   name?: true
   category_id?: true
+  image?: true
+  is_active?: true
+  sort_order?: true
   _all?: true
 }
 
@@ -175,6 +197,9 @@ export type SubcategoriesGroupByOutputType = {
   id: number
   name: string
   category_id: number
+  image: string | null
+  is_active: boolean
+  sort_order: number
   _count: SubcategoriesCountAggregateOutputType | null
   _avg: SubcategoriesAvgAggregateOutputType | null
   _sum: SubcategoriesSumAggregateOutputType | null
@@ -204,6 +229,9 @@ export type subcategoriesWhereInput = {
   id?: Prisma.IntFilter<"subcategories"> | number
   name?: Prisma.StringFilter<"subcategories"> | string
   category_id?: Prisma.IntFilter<"subcategories"> | number
+  image?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  is_active?: Prisma.BoolFilter<"subcategories"> | boolean
+  sort_order?: Prisma.IntFilter<"subcategories"> | number
   products?: Prisma.ProductsListRelationFilter
   categories?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
 }
@@ -212,6 +240,9 @@ export type subcategoriesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  image?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   products?: Prisma.productsOrderByRelationAggregateInput
   categories?: Prisma.categoriesOrderByWithRelationInput
 }
@@ -224,6 +255,9 @@ export type subcategoriesWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.subcategoriesWhereInput | Prisma.subcategoriesWhereInput[]
   name?: Prisma.StringFilter<"subcategories"> | string
   category_id?: Prisma.IntFilter<"subcategories"> | number
+  image?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  is_active?: Prisma.BoolFilter<"subcategories"> | boolean
+  sort_order?: Prisma.IntFilter<"subcategories"> | number
   products?: Prisma.ProductsListRelationFilter
   categories?: Prisma.XOR<Prisma.CategoriesScalarRelationFilter, Prisma.categoriesWhereInput>
 }, "id" | "category_id_name">
@@ -232,6 +266,9 @@ export type subcategoriesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  image?: Prisma.SortOrderInput | Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
   _count?: Prisma.subcategoriesCountOrderByAggregateInput
   _avg?: Prisma.subcategoriesAvgOrderByAggregateInput
   _max?: Prisma.subcategoriesMaxOrderByAggregateInput
@@ -246,10 +283,16 @@ export type subcategoriesScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"subcategories"> | number
   name?: Prisma.StringWithAggregatesFilter<"subcategories"> | string
   category_id?: Prisma.IntWithAggregatesFilter<"subcategories"> | number
+  image?: Prisma.StringNullableWithAggregatesFilter<"subcategories"> | string | null
+  is_active?: Prisma.BoolWithAggregatesFilter<"subcategories"> | boolean
+  sort_order?: Prisma.IntWithAggregatesFilter<"subcategories"> | number
 }
 
 export type subcategoriesCreateInput = {
   name: string
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsCreateNestedManyWithoutSubcategoriesInput
   categories: Prisma.categoriesCreateNestedOneWithoutSubcategoriesInput
 }
@@ -258,11 +301,17 @@ export type subcategoriesUncheckedCreateInput = {
   id?: number
   name: string
   category_id: number
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsUncheckedCreateNestedManyWithoutSubcategoriesInput
 }
 
 export type subcategoriesUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUpdateManyWithoutSubcategoriesNestedInput
   categories?: Prisma.categoriesUpdateOneRequiredWithoutSubcategoriesNestedInput
 }
@@ -271,6 +320,9 @@ export type subcategoriesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category_id?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUncheckedUpdateManyWithoutSubcategoriesNestedInput
 }
 
@@ -278,16 +330,25 @@ export type subcategoriesCreateManyInput = {
   id?: number
   name: string
   category_id: number
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type subcategoriesUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type subcategoriesUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category_id?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SubcategoriesListRelationFilter = {
@@ -309,28 +370,39 @@ export type subcategoriesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  image?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type subcategoriesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type subcategoriesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  image?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type subcategoriesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  image?: Prisma.SortOrder
+  is_active?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type subcategoriesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
+  sort_order?: Prisma.SortOrder
 }
 
 export type SubcategoriesNullableScalarRelationFilter = {
@@ -398,12 +470,18 @@ export type subcategoriesUpdateOneWithoutProductsNestedInput = {
 
 export type subcategoriesCreateWithoutCategoriesInput = {
   name: string
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsCreateNestedManyWithoutSubcategoriesInput
 }
 
 export type subcategoriesUncheckedCreateWithoutCategoriesInput = {
   id?: number
   name: string
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
   products?: Prisma.productsUncheckedCreateNestedManyWithoutSubcategoriesInput
 }
 
@@ -440,10 +518,16 @@ export type subcategoriesScalarWhereInput = {
   id?: Prisma.IntFilter<"subcategories"> | number
   name?: Prisma.StringFilter<"subcategories"> | string
   category_id?: Prisma.IntFilter<"subcategories"> | number
+  image?: Prisma.StringNullableFilter<"subcategories"> | string | null
+  is_active?: Prisma.BoolFilter<"subcategories"> | boolean
+  sort_order?: Prisma.IntFilter<"subcategories"> | number
 }
 
 export type subcategoriesCreateWithoutProductsInput = {
   name: string
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
   categories: Prisma.categoriesCreateNestedOneWithoutSubcategoriesInput
 }
 
@@ -451,6 +535,9 @@ export type subcategoriesUncheckedCreateWithoutProductsInput = {
   id?: number
   name: string
   category_id: number
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type subcategoriesCreateOrConnectWithoutProductsInput = {
@@ -471,6 +558,9 @@ export type subcategoriesUpdateToOneWithWhereWithoutProductsInput = {
 
 export type subcategoriesUpdateWithoutProductsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   categories?: Prisma.categoriesUpdateOneRequiredWithoutSubcategoriesNestedInput
 }
 
@@ -478,27 +568,42 @@ export type subcategoriesUncheckedUpdateWithoutProductsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category_id?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type subcategoriesCreateManyCategoriesInput = {
   id?: number
   name: string
+  image?: string | null
+  is_active?: boolean
+  sort_order?: number
 }
 
 export type subcategoriesUpdateWithoutCategoriesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUpdateManyWithoutSubcategoriesNestedInput
 }
 
 export type subcategoriesUncheckedUpdateWithoutCategoriesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
   products?: Prisma.productsUncheckedUpdateManyWithoutSubcategoriesNestedInput
 }
 
 export type subcategoriesUncheckedUpdateManyWithoutCategoriesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sort_order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -536,6 +641,9 @@ export type subcategoriesSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   name?: boolean
   category_id?: boolean
+  image?: boolean
+  is_active?: boolean
+  sort_order?: boolean
   products?: boolean | Prisma.subcategories$productsArgs<ExtArgs>
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SubcategoriesCountOutputTypeDefaultArgs<ExtArgs>
@@ -545,6 +653,9 @@ export type subcategoriesSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   name?: boolean
   category_id?: boolean
+  image?: boolean
+  is_active?: boolean
+  sort_order?: boolean
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subcategories"]>
 
@@ -552,6 +663,9 @@ export type subcategoriesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   name?: boolean
   category_id?: boolean
+  image?: boolean
+  is_active?: boolean
+  sort_order?: boolean
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["subcategories"]>
 
@@ -559,9 +673,12 @@ export type subcategoriesSelectScalar = {
   id?: boolean
   name?: boolean
   category_id?: boolean
+  image?: boolean
+  is_active?: boolean
+  sort_order?: boolean
 }
 
-export type subcategoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category_id", ExtArgs["result"]["subcategories"]>
+export type subcategoriesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category_id" | "image" | "is_active" | "sort_order", ExtArgs["result"]["subcategories"]>
 export type subcategoriesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   products?: boolean | Prisma.subcategories$productsArgs<ExtArgs>
   categories?: boolean | Prisma.categoriesDefaultArgs<ExtArgs>
@@ -584,6 +701,9 @@ export type $subcategoriesPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: number
     name: string
     category_id: number
+    image: string | null
+    is_active: boolean
+    sort_order: number
   }, ExtArgs["result"]["subcategories"]>
   composites: {}
 }
@@ -1012,6 +1132,9 @@ export interface subcategoriesFieldRefs {
   readonly id: Prisma.FieldRef<"subcategories", 'Int'>
   readonly name: Prisma.FieldRef<"subcategories", 'String'>
   readonly category_id: Prisma.FieldRef<"subcategories", 'Int'>
+  readonly image: Prisma.FieldRef<"subcategories", 'String'>
+  readonly is_active: Prisma.FieldRef<"subcategories", 'Boolean'>
+  readonly sort_order: Prisma.FieldRef<"subcategories", 'Int'>
 }
     
 

@@ -14,7 +14,7 @@ router.post("/api/auth/register", async (req, res) => {
     res.cookie("authToken", createAuthToken(user.id, keepSignedIn), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       ...(keepSignedIn ? { maxAge: 30 * 24 * 60 * 60 * 1000 } : {}),
       path: "/",
     });
@@ -67,7 +67,7 @@ router.post("/api/auth/login", async (req, res) => {
     res.cookie("authToken", createAuthToken(user.id, rememberMe), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       ...(rememberMe ? { maxAge: 30 * 24 * 60 * 60 * 1000 } : {}),
       path: "/",
     });
@@ -139,7 +139,7 @@ router.post("/api/auth/logout", (req, res) => {
   res.clearCookie("authToken", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
@@ -166,7 +166,7 @@ router.post("/api/auth/google/session", async (req, res) => {
     res.cookie("authToken", createAuthToken(userId), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/",
     });

@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../../config/api";
 import { CurrencyCode } from "../../../../common/StoreConfig";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
@@ -28,7 +29,7 @@ function MyOrders({ orders, loading, error, loadOrders }: MyOrdersProps) {
     setReturnBusy(true);
     setReturnError("");
     try {
-      const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+      const root = API_BASE_URL;
       const response = await fetch(`${root}/api/orders/${orderId}/returns`, {
         method: "POST",
         credentials: "include",

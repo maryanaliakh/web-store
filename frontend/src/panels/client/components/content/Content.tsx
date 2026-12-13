@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../../config/api";
 import { useEffect, useState } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import Header from "../Header";
@@ -14,7 +15,7 @@ export type ContentRow = {
   seo_title: string;
   seo_description: string;
 };
-const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const root = API_BASE_URL;
 export function useShopContent() {
   const [rows, setRows] = useState<ContentRow[] | null>(null),
     [error, setError] = useState(false);

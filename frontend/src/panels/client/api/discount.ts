@@ -1,6 +1,7 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 export async function getDiscounts(gender?: "men" | "women") {
   try {
-    const url = gender ? `http://localhost:3000/discounts?gender=${gender}` : "http://localhost:3000/discounts";
+    const url = gender ? `${API_BASE_URL}/discounts?gender=${gender}` : `${API_BASE_URL}/discounts`;
     const response = await fetch(url);
 
     if (!response.ok) {

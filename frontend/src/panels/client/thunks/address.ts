@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 import type { Address } from "../store/address/types.ts";
 import { loadAddress, addressLoading, addressError } from "../store/address/action.ts";
 
@@ -6,7 +7,7 @@ export function fetchUserAddressesThunk() {
     dispatch(addressLoading());
 
     try {
-      const response = await fetch("http://localhost:3000/api/addresses", {
+      const response = await fetch(`${API_BASE_URL}/api/addresses`, {
         method: "GET",
         credentials: "include",
       });

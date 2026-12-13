@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 export interface Category {
   id: number;
   name: string;
@@ -29,7 +30,7 @@ export interface UploadedCategoryImage {
   url: string;
 }
 
-const API_URL = "http://localhost:3000/api/admin";
+const API_URL = `${API_BASE_URL}/api/admin`;
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers);

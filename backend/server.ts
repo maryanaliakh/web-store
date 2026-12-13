@@ -12,7 +12,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", "https://webstore-pi-tawny.vercel.app"],
     credentials: true,
   })
 );

@@ -1,7 +1,8 @@
+import { API_URL as API_BASE_URL } from "../config/api";
 import type { User } from "../types/user";
 import type { CreateUserData, LoginUserData } from "../types/auth";
 
-const API_URL = "http://localhost:3000";
+const API_URL = `${API_BASE_URL}`;
 
 export async function loginUser(data: LoginUserData): Promise<User> {
   const response = await fetch(`${API_URL}/api/auth/login`, {

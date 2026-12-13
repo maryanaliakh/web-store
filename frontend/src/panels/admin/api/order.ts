@@ -1,4 +1,5 @@
-const API = "http://localhost:3000/api/admin";
+import { API_URL as API_BASE_URL } from "../../../config/api";
+const API = `${API_BASE_URL}/api/admin`;
 export interface OrderItem {
   id: number;
   product_name: string;

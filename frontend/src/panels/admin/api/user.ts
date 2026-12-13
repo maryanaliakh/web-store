@@ -1,9 +1,10 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 import { adminRequest } from "./request";
 import type { User } from "../../../types/user.ts";
 
 export async function getCurrentUser(): Promise<User> {
   const response = await fetch(
-    `${(import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "")}/api/admin/auth/me`,
+    `${API_BASE_URL}/api/admin/auth/me`,
     {
       credentials: "include",
     }

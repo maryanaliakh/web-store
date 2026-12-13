@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 export interface Customer {
   id: number;
   name: string;
@@ -47,7 +48,7 @@ export interface CustomerList {
   totalPages: number;
 }
 
-const API = `${(import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "")}/api/admin`;
+const API = `${API_BASE_URL}/api/admin`;
 
 async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`${API}${path}`, { credentials: "include", signal });

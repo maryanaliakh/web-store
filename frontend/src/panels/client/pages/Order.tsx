@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 import { CurrencyCode } from "../../../common/StoreConfig";
 
 import { useEffect, useState } from "react";
@@ -240,7 +241,7 @@ function Order({
   const saveUserAddress = async () => {
     if (!saveAddress || !user || !needsAddress) return;
 
-    const response = await fetch("http://localhost:3000/api/addresses", {
+    const response = await fetch(`${API_BASE_URL}/api/addresses`, {
       method: "POST",
       credentials: "include",
       headers: {

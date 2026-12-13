@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:3000/api/admin";
+import { API_URL as API_BASE_URL } from "../../../config/api";
+const API_URL = `${API_BASE_URL}/api/admin`;
 
 export interface Subcategory {
   id: number;

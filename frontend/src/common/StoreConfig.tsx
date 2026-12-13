@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../config/api";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 export type StoreConfig = {
@@ -17,7 +18,7 @@ const fallback: StoreConfig = {
   maintenance_mode: false,
 };
 const Context = createContext<StoreConfig>(fallback);
-const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const root = API_BASE_URL;
 export const refreshStoreConfig = () => window.dispatchEvent(new Event("store-config-updated"));
 export function StoreConfigProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<StoreConfig | null>(null);

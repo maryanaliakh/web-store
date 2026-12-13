@@ -1,8 +1,9 @@
+import { API_URL as API_BASE_URL } from "../config/api";
 import type { User } from "../types/user";
 import { getCurrentUser } from "./user";
 
 export async function startGoogleLogin() {
-  const response = await fetch("http://localhost:3000/auth/csrf", {
+  const response = await fetch(`${API_BASE_URL}/auth/csrf`, {
     method: "GET",
     credentials: "include",
   });
@@ -15,7 +16,7 @@ export async function startGoogleLogin() {
 
   const form = document.createElement("form");
   form.method = "POST";
-  form.action = "http://localhost:3000/auth/signin/google";
+  form.action = `${API_BASE_URL}/auth/signin/google`;
 
   const fields = {
     csrfToken,
@@ -35,7 +36,7 @@ export async function startGoogleLogin() {
 }
 
 export async function completeGoogleLogin(): Promise<User> {
-  const response = await fetch("http://localhost:3000/api/auth/google/session", {
+  const response = await fetch(`${API_BASE_URL}/api/auth/google/session`, {
     method: "POST",
     credentials: "include",
   });

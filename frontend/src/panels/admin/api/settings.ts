@@ -1,4 +1,5 @@
-const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+import { API_URL as API_BASE_URL } from "../../../config/api";
+const root = API_BASE_URL;
 const API = `${root}/api/admin`;
 
 export type GeneralSettings = {

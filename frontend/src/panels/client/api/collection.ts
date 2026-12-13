@@ -1,6 +1,7 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 export async function getCollections(gender?: "men" | "women") {
   try {
-    const url = gender ? `http://localhost:3000/collections?gender=${gender}` : "http://localhost:3000/collections";
+    const url = gender ? `${API_BASE_URL}/collections?gender=${gender}` : `${API_BASE_URL}/collections`;
     const response = await fetch(url);
 
     if (!response.ok) {
@@ -15,7 +16,7 @@ export async function getCollections(gender?: "men" | "women") {
 
 export async function getLatestCollection() {
   try {
-    const response = await fetch("http://localhost:3000/latest-collection");
+    const response = await fetch(`${API_BASE_URL}/latest-collection`);
 
     if (!response.ok) {
       throw new Error(`Response status: ${response.status}`);

@@ -1,3 +1,4 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 export type Discount = {
   id: number;
   name: string;
@@ -23,7 +24,7 @@ export type DiscountInput = {
   product_ids: number[];
 };
 
-const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const root = API_BASE_URL;
 const API = `${root}/api/admin`;
 
 async function request<T>(path: string, method = "GET", data?: unknown): Promise<T> {

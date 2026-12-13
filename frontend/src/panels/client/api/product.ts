@@ -1,11 +1,12 @@
+import { API_URL as API_BASE_URL } from "../../../config/api";
 import { ProductFilters, ProductSort } from "../store/product/types.ts";
 import type { ProductDetails } from "../store/product/types.ts";
 
 export async function getProductDetails(param: string | number, color?: string): Promise<ProductDetails> {
   try {
     const url = color
-      ? `http://localhost:3000/product/${param}?color=${encodeURIComponent(color)}`
-      : `http://localhost:3000/product/${param}`;
+      ? `${API_BASE_URL}/product/${param}?color=${encodeURIComponent(color)}`
+      : `${API_BASE_URL}/product/${param}`;
 
     console.log("Product param:", param);
     console.log("Product URL:", url);
@@ -36,7 +37,7 @@ export async function getProductFilterOptions(params?: ProductFilters) {
       searchParams.set("gender", params.gender);
     }
 
-    const response = await fetch(`http://localhost:3000/product-filter-options?${searchParams.toString()}`);
+    const response = await fetch(`${API_BASE_URL}/product-filter-options?${searchParams.toString()}`);
 
     if (!response.ok) {
       throw new Error(`Response status: ${response.status}`);
@@ -102,7 +103,7 @@ export async function getProducts(filters: ProductFilters, sort: ProductSort) {
 
     console.log(params.toString());
 
-    const response = await fetch(`http://localhost:3000/products?${params.toString()}`);
+    const response = await fetch(`${API_BASE_URL}/products?${params.toString()}`);
 
     if (!response.ok) {
       throw new Error(`Response status: ${response.status}`);

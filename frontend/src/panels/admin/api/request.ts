@@ -1,4 +1,5 @@
-const root = (import.meta.env.VITE_API_URL ?? "http://localhost:3000").replace(/\/$/, "");
+import { API_URL as API_BASE_URL } from "../../../config/api";
+const root = API_BASE_URL;
 export async function adminRequest<T>(path: string, method = "GET", data?: unknown): Promise<T> {
   const form = data instanceof FormData;
   const res = await fetch(`${root}/api/admin${path}`, {
